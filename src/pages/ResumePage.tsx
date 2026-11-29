@@ -6,8 +6,7 @@ import { useSEO, BASE_URL } from "../hooks/useSEO";
 import { Button, Typography } from "@cred/neopop-web/lib/components";
 import { fontNameSpaces } from "@cred/neopop-web/lib/primitives";
 
-const pdfPreviewUrl = "https://drive.google.com/file/d/1IC8AQ-YlGLaIRvwjntPes1bw7snDX167/preview";
-const pdfDirectUrl = "https://drive.google.com/file/d/1IC8AQ-YlGLaIRvwjntPes1bw7snDX167/view?usp=drive_link";
+const pdfDirectUrl = "https://drive.google.com/file/d/1YwOMTkVn22zcwVhdmSBUfm1ufE45nggO/view?usp=drive_link;
 
 export default function ResumePage() {
   const navigate = useNavigate();
