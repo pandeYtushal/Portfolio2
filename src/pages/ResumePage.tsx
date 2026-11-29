@@ -6,7 +6,8 @@ import { useSEO, BASE_URL } from "../hooks/useSEO";
 import { Button, Typography } from "@cred/neopop-web/lib/components";
 import { fontNameSpaces } from "@cred/neopop-web/lib/primitives";
 
-const pdfDirectUrl = "https://drive.google.com/file/d/1YwOMTkVn22zcwVhdmSBUfm1ufE45nggO/view?usp=drive_link;
+const pdfPreviewUrl = "https://drive.google.com/file/d/1YwOMTkVn22zcwVhdmSBUfm1ufE45nggO/preview";
+const pdfDirectUrl = "https://drive.google.com/file/d/1YwOMTkVn22zcwVhdmSBUfm1ufE45nggO/view?usp=drive_link";
 
 export default function ResumePage() {
   const navigate = useNavigate();
@@ -167,7 +168,7 @@ export default function ResumePage() {
               <div className="pointer-events-none absolute -bottom-[1px] left-16 sm:left-24 right-16 sm:right-24 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent z-20 print:hidden" />
             )}
 
-            {/* Inner Matte Obsidian Canvas (The Resume Content Slot) */}
+            {/* Primary obsidian document canvas */}
             <div
               className={`matte-surface relative w-full h-full overflow-hidden flex flex-col p-1.5 sm:p-2.5 transition-all duration-300 print:bg-transparent print:border-none print:shadow-none print:p-0 ${
                 frameStyle === "metallic"
@@ -175,18 +176,18 @@ export default function ResumePage() {
                   : "neopop-inner bg-app-bg border border-app-border"
               }`}
             >
-              {/* Precision Corner L-Marks */}
+              {/* Corner reticle registration marks */}
               <span className="pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-4 w-3 h-3 border-t border-l border-white/35 z-20 print:hidden" />
               <span className="pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 w-3 h-3 border-t border-r border-white/35 z-20 print:hidden" />
               <span className="pointer-events-none absolute bottom-3 left-3 sm:bottom-4 sm:left-4 w-3 h-3 border-b border-l border-white/35 z-20 print:hidden" />
               <span className="pointer-events-none absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-3 h-3 border-b border-r border-white/35 z-20 print:hidden" />
 
-              {/* Faint Radial Ambient Sheen */}
+              {/* Ambient radial diffusion sheen */}
               {frameStyle === "metallic" && (
                 <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-white/[0.035] blur-3xl z-0 print:hidden" />
               )}
 
-              {/* The Resume PDF Viewer embedded seamlessly under the frame */}
+              {/* Embedded document preview viewport */}
               <iframe
                 src={pdfPreviewUrl}
                 title="Tushal Anand Resume"
