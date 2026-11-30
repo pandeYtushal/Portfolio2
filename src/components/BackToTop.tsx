@@ -1,40 +1,30 @@
-import { useEffect, useState } from "react";
-import { m, useReducedMotion } from "motion/react";
+import { useState } from "react";
+import { m, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { ArrowUp } from "lucide-react";
 import { useLenis } from "../hooks/useLenis";
-import { springs } from "../motion.theme";
-import { Button } from "@cred/neopop-web/lib/components";
 
 export default function BackToTop() {
-  const [visible, setVisible] = useState(false);
-  const lenis = useLenis();
+  const { scrollY, scrollYProgress } = useScroll();
+  const [visible, setVisible] = useState(() => window.scrollY > 320);
   const reduce = useReducedMotion();
-  useEffect(() => {
-    const update = () => setVisible(window.scrollY > 640);
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-  const top = () => {
-    if (lenis) lenis.scrollTo(0, { duration: reduce ? 0 : 0.45 });
-    else window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-  };
+  const lenis = useLenis();
+
+  useMotionValueEvent(scrollY, "change", y => setVisible(y > 320));
+
+  function returnToTop() {
+    document.querySelector<HTMLAnchorElement>(".skip-link")?.focus({ preventScroll: true });
+    if (lenis) lenis.scrollTo(0, { immediate: !!reduce, duration: 0.55 });
+    else window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
+  }
+
   return (
-    <m.div
-      className="fixed right-4 bottom-4 z-50"
-      initial={false}
-      animate={visible ? { opacity: 1, y: 0, pointerEvents: "auto" } : { opacity: 0, y: 12, pointerEvents: "none" }}
-      transition={springs.ui}
-    >
-      <Button
-        variant="secondary"
-        kind="elevated"
-        size="small"
-        colorMode="dark"
-        onClick={top}
-        aria-label="Back to top"
-      >
-        TOP ↑
-      </Button>
-    </m.div>
+    <button className="scroll-return" data-visible={visible} tabIndex={visible ? 0 : -1}
+      aria-hidden={!visible} aria-label="Back to top" title="Back to top" onClick={returnToTop}>
+      <svg className="scroll-return-ring" viewBox="0 0 48 48" aria-hidden="true">
+        <m.circle cx="24" cy="24" r="21" fill="none" stroke="currentColor"
+          strokeWidth="2" transform="rotate(-90 24 24)" style={{ pathLength: scrollYProgress }} />
+      </svg>
+      <ArrowUp size={20} aria-hidden="true" />
+    </button>
   );
 }

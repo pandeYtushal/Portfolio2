@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-  <!-- Homepage -->
   <url>
     <loc>https://tushal.site/</loc>
     <lastmod>2026-11-03</lastmod>
@@ -11,7 +10,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tushal.site/" />
   </url>
 
-  <!-- Resume / Curriculum Vitae -->
   <url>
     <loc>https://tushal.site/resume</loc>
     <lastmod>2026-11-03</lastmod>
@@ -20,7 +18,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tushal.site/resume" />
   </url>
 
-  <!-- Project: Pulse -->
   <url>
     <loc>https://tushal.site/project/pulse</loc>
     <lastmod>2026-11-03</lastmod>
@@ -29,7 +26,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tushal.site/project/pulse" />
   </url>
 
-  <!-- Project: Hunter -->
   <url>
     <loc>https://tushal.site/project/hunter</loc>
     <lastmod>2026-11-03</lastmod>
@@ -38,7 +34,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tushal.site/project/hunter" />
   </url>
 
-  <!-- Project: Astronomical -->
   <url>
     <loc>https://tushal.site/project/astronomical</loc>
     <lastmod>2026-11-03</lastmod>
@@ -47,7 +42,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tushal.site/project/astronomical" />
   </url>
 
-  <!-- Project: Smart Civic Platform -->
   <url>
     <loc>https://tushal.site/project/civic</loc>
     <lastmod>2026-11-03</lastmod>
@@ -56,7 +50,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tushal.site/project/civic" />
   </url>
 
-  <!-- Project: Melody -->
   <url>
     <loc>https://tushal.site/project/melody</loc>
     <lastmod>2026-11-03</lastmod>

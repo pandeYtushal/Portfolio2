@@ -1,116 +1,36 @@
-import { useState, useRef } from "react";
-import { Button, Typography } from "@cred/neopop-web/lib/components";
-import { fontNameSpaces } from "@cred/neopop-web/lib/primitives";
+import { useState } from "react";
+import { m } from "motion/react";
+import { Copy, Check, Plus, Mail, FileText } from "lucide-react";
 
+const email = "tushalanand4@gmail.com";
 export default function Contact() {
-  const [feedback, setFeedback] = useState<string>("COPY EMAIL");
-  const timeoutRef = useRef<number | null>(null);
-  const email = "tushalanand4@gmail.com";
-
-  const showFeedback = (text: string) => {
-    if (timeoutRef.current) {
-      window.clearTimeout(timeoutRef.current);
-    }
-    setFeedback(text);
-    timeoutRef.current = window.setTimeout(() => {
-      setFeedback("COPY EMAIL");
-    }, 2000);
-  };
-
-  const copy = async () => {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(email);
-        showFeedback("COPIED");
-        return;
-      }
-      throw new Error("Clipboard API unavailable");
-    } catch {
-      // Fallback for denied permissions or unsupported environments
-      try {
-        const textarea = document.createElement("textarea");
-        textarea.value = email;
-        textarea.style.position = "fixed";
-        textarea.style.left = "-9999px";
-        textarea.style.top = "-9999px";
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        const successful = document.execCommand("copy");
-        document.body.removeChild(textarea);
-        if (successful) {
-          showFeedback("COPIED");
-        } else {
-          showFeedback("EMAIL: " + email);
-        }
-      } catch {
-        showFeedback("EMAIL: " + email);
-      }
-    }
-  };
-
+  const [open, setOpen] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  async function copy() {
+    try { await navigator.clipboard.writeText(email); setFeedback("Email copied"); }
+    catch { setFeedback(email); }
+  }
   return (
-    <section id="contact" className="contact-section section-wrap" aria-labelledby="contact-heading">
-      {/* Inquiries landmark header */}
-      <div className="section-heading mb-4 md:mb-6">
-        <div>
-          <div className="eyebrow flex items-center gap-2">
-            <Typography {...fontNameSpaces.tc12b} color="#9e9e9b">
-              CONTACT <span className="opacity-40">OPEN TO WORK</span>
-            </Typography>
-          </div>
-          <h2 id="contact-heading">
-            Let’s build<br />together<span className="accent">.</span>
-          </h2>
+    <section id="contact" className="quiet-section contact-ending">
+      <div className="contact-scene"><img className="edition-art" src="/aqueduct-1536.jpg" srcSet="/aqueduct-768.jpg 768w, /aqueduct-1536.jpg 1536w" sizes="90vw" loading="lazy" alt="" /><div className="contact-copy"><h2>Get in <em>touch.</em></h2>
+      <m.div layout="position" className="connect-wrap" onKeyDown={event => {
+        if (event.key === "Escape") { setOpen(false); event.currentTarget.querySelector("button")?.focus(); }
+      }}>
+        <button className="connect-trigger" aria-expanded={open} aria-controls="connect-options" onClick={() => setOpen(!open)}>
+          Connect <Plus size={20} style={{ transform: open ? "rotate(45deg)" : undefined }} />
+        </button>
+        <div id="connect-options" hidden={!open}>
+          {open && <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="connect-options">
+            <a href={"mailto:" + email}><Mail /> Email me</a>
+            <button onClick={copy} title="Copy email address">{feedback === "Email copied" ? <Check /> : <Copy />} Copy email</button>
+            <a href="/resume"><FileText /> Resume</a>
+            <a href="https://github.com/pandeYtushal"><img alt="" src="/github-mark.svg" /> GitHub</a>
+            <a href="https://www.linkedin.com/in/tushal-anand18/"><img alt="" src="/linkedin-mark.svg" /> LinkedIn</a>
+            <span role="status">{feedback}</span>
+          </m.div>}
         </div>
-        <p className="section-note">
-          Have an opportunity, question, or want to collaborate? Reach out directly.
-        </p>
-      </div>
-
-      <div className="contact-main flex items-center gap-4 sm:gap-6 flex-wrap my-6 sm:my-8">
-        <a href={`mailto:${email}`} className="contact-email" aria-label={`Email ${email}`}>
-          {email}<span className="accent" aria-hidden="true">↗</span>
-        </a>
-        <Button
-          variant={feedback === "COPIED" ? "primary" : "secondary"}
-          kind="elevated"
-          size="medium"
-          colorMode="dark"
-          onClick={copy}
-          aria-live="polite"
-          aria-label={feedback === "COPIED" ? "Email copied to clipboard" : "Copy email address to clipboard"}
-        >
-          {feedback}
-        </Button>
-      </div>
-      <div className="contact-bottom flex justify-between items-center gap-4 flex-wrap">
-        <Typography {...fontNameSpaces.tb16m} color="#9e9e9b">
-          Have a specific project in mind?
-        </Typography>
-        <div className="social-links flex items-center gap-6 flex-wrap">
-          <a href="https://github.com/pandeYtushal" target="_blank" rel="noreferrer" aria-label="GitHub profile">
-            <Typography {...fontNameSpaces.tc12b} color="#d4d4ce">
-              GITHUB ↗
-            </Typography>
-          </a>
-          <a href="https://www.linkedin.com/in/tushal-anand18/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
-            <Typography {...fontNameSpaces.tc12b} color="#d4d4ce">
-              LINKEDIN ↗
-            </Typography>
-          </a>
-          <a href="https://medium.com/@tushalpandey" target="_blank" rel="noreferrer" aria-label="Medium publication">
-            <Typography {...fontNameSpaces.tc12b} color="#d4d4ce">
-              MEDIUM ↗
-            </Typography>
-          </a>
-          <a href={`mailto:${email}`} aria-label="Send direct email">
-            <Typography {...fontNameSpaces.tc12b} color="#d4d4ce">
-              EMAIL ↗
-            </Typography>
-          </a>
-        </div>
-      </div>
+      </m.div>
+      </div></div>
     </section>
   );
 }

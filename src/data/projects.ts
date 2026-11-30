@@ -5,18 +5,17 @@ export interface Metric {
 
 export interface Project {
   id: string;
-  figNum: string;
   title: string;
   tag: string;
   image: string;
+  visualCaption: string;
+  imageAlt?: string;
   description: string;
   status: string;
-  urlDomain: string;
   highlight: string;
   timeline: string;
   impact: string;
   achievement: string;
-  metricPills: string[];
   whatIBuilt: string[];
   problemStatement: string;
   solution: string;
@@ -37,27 +36,26 @@ export interface Project {
 export const PROJECTS_DATA: Project[] = [
   {
     id: "pulse",
-    figNum: "01",
     title: "Pulse",
     tag: "SYSTEM LAYER & TAURI",
     image: "/Pulse.webp",
-    description: "A quiet system layer for Windows bringing media, notifications, and system activity into one compact surface at the top of your screen.",
+    visualCaption: "Pulse’s Windows download page",
+    imageAlt: "A classical colonnade frames the Windows download button",
+    description: "A compact Windows strip for playback controls, notifications, and system events.",
     status: "Active",
-    urlDomain: "github.com/pandeYtushal/Pulse",
     highlight: "Native Rust services interfacing directly with Windows APIs.",
     timeline: "2026",
     impact: "Unified system layer",
     achievement: "Tauri & Rust integration",
-    metricPills: ["Tauri 2", "React", "TypeScript", "Rust", "Windows APIs"],
     whatIBuilt: [
       "Built a desktop application using Tauri 2, React, and Rust.",
       "Developed native Rust services to read Windows system state like media sessions, clipboard, and battery.",
       "Created a compact, unobtrusive React interface to display system activity at the top of the screen."
     ],
-    problemStatement: "System information, media controls, and notifications are scattered across the Windows interface, leading to a fragmented and distracting user experience.",
-    solution: "Developed a quiet, unified system layer that aggregates media, notifications, clipboard, power, and connection events into a single, cohesive surface using Tauri and Rust.",
+    problemStatement: "Checking a song, a power alert, and a notification meant looking in different parts of Windows.",
+    solution: "I brought those events into one strip at the top of the screen. It shows the current activity and lets you control playback without opening the player.",
     architectureSteps: ["Rust System Services", "Tauri IPC Bridge", "React Interface", "Windows API Integration"],
-    engineeringDecisions: "Chose Tauri and Rust for a lightweight, native-feeling desktop experience with minimal memory footprint while securely accessing low-level Windows APIs.",
+    engineeringDecisions: "I kept Windows API access in native services and passed updates to the React interface. That let me work on the display independently of how each event was collected.",
     futureImprovements: "Implement comprehensive local notification history and expand browser extension capabilities for deeper integration.",
     metrics: [
       { label: "Platform", val: "Windows" },
@@ -83,23 +81,22 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "hunter",
-    figNum: "02",
     title: "Hunter",
     tag: "INDEPENDENT TRANSFORMS & AUTOFULL",
     image: "/hunter.webp",
-    description: "An autonomous AI browser agent that translates natural language goals into self-healing browser execution scripts.",
+    visualCaption: "Hunter’s browser extension landing page",
+    imageAlt: "The Hunter homepage with links to the Chrome Web Store and GitHub",
+    description: "A browser extension that turns plain-language instructions into actions on a page.",
     status: "Active Alpha",
-    urlDomain: "huntterr.vercel.app",
     highlight: "Self-healing DOM selectors resolving dynamic client shifts.",
     timeline: "Ongoing",
     impact: "94% target accuracy",
     achievement: "Vision-guided DOM mapping",
-    metricPills: ["Manifest V3", "Self-Healing Selector", "Vision Models", "IndexedDB Sync"],
     whatIBuilt: ["Autofill Layout Mapper", "Multi-Agent Executor Loop", "Local Cache Database", "Chrome Extension Core"],
-    problemStatement: "Procedural web bots fail instantly when layouts shift, class names update, or buttons change labels, causing broken workflows and high support overhead.",
-    solution: "Built a self-healing selection router integrating visual coordination meshes with semantic DOM elements, letting the model target action fields even after code updates.",
+    problemStatement: "A saved selector can stop working when a form moves or a site renames a button.",
+    solution: "I combined visual matching with the page structure to locate fields, then checked the page after each action before continuing.",
     architectureSteps: ["Planner Engine", "Vision Mapper", "Execution Channel", "Reflection Engine"],
-    engineeringDecisions: "Eschewed heavy server-based runtimes; executed logic inside Chrome extension sandboxes utilizing local storage caches to preserve user privacy.",
+    engineeringDecisions: "I ran the execution loop inside the Chrome extension and cached form mappings locally so they could be reused.",
     futureImprovements: "Inject local WebRTC channels to coordinate booking logs across multiple browser profiles simultaneously.",
     metrics: [
       { label: "Target Match", val: "94%" },
@@ -125,28 +122,27 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "astronomical",
-    figNum: "03",
     title: "Astronomical",
     tag: "SCROLL-VELOCITY PHYSICS & D3 MAP",
     image: "/astronomical.webp",
-    description: "A multimedia web archive documenting the history of Indian mathematical astronomy, celestial models, and architectural observatories spanning 1,500 years.",
+    visualCaption: "Opening gallery of the Indian astronomy archive",
+    imageAlt: "Layered historical images beside the title The Story of Indian Space",
+    description: "An illustrated archive of Indian mathematical astronomy spanning 1,500 years.",
     status: "Live",
-    urlDomain: "astronomical-chi.vercel.app",
     highlight: "Physics-based scroll-velocity timeline of historical scholars and a coordinate-mapped observatory index.",
     timeline: "2026",
     impact: "1500 years catalogued",
     achievement: "D3-geo observatory mapping",
-    metricPills: ["Next.js 15", "Framer Motion", "d3-geo", "Scroll Physics", "Custom Fonts"],
     whatIBuilt: [
       "Cinematic 3D gallery with physics-based scroll-velocity driven timeline.",
       "Abstract coordinate map of historical observatories using d3-geo projections.",
       "Detailed archive pages for scholars: Aryabhata, Brahmagupta, Bhaskara II.",
       "Modern Space Era section covering ISRO achievements including Chandrayaan and AstroSat."
     ],
-    problemStatement: "The rich history of Indian mathematical astronomy, spanning Vedic astronomy, the Aryabhatiya, Jantar Mantar, and ISRO, lacks a single visually coherent web archive that honours both its depth and its modern context.",
-    solution: "Built a Next.js 15 multimedia archive with Framer Motion cinematic transitions, a d3-geo abstract observatory map, and scroll-velocity physics driving the historical timeline experience.",
+    problemStatement: "A timeline can show when astronomers worked. It takes a map to show where their observatories stood.",
+    solution: "I built a scrolling timeline, scholar profiles, and a map of historical observatories so readers could explore the same history through time and place.",
     architectureSteps: ["Scroll Physics Engine", "d3-geo Map Renderer", "Archive Content Layer", "Framer Motion Transitions"],
-    engineeringDecisions: "Used d3-geo for the abstract coordinate-based map instead of a tile-map service to maintain visual control and avoid external API dependencies for historical observatory locations.",
+    engineeringDecisions: "I drew the observatory map with d3-geo. Plotting the coordinates directly gave me control over the map and removed the need for an external tile service.",
     futureImprovements: "Add primary source manuscript viewer with annotated translations of the Aryabhatiya and Brahmasphutasiddhanta.",
     metrics: [
       { label: "Timeline Span", val: "1,500yr" },
@@ -172,27 +168,25 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "civic",
-    figNum: "04",
     title: "Smart Civic Platform",
     tag: "CANVAS COMPRESSION & FIRESTORE",
     image: "/urban.webp",
-    description: "A localized complaint logging platform bridging public residents with municipal administrators.",
+    visualCaption: "How a civic report moves through review",
+    description: "A reporting tool where residents submit photos of civic issues and follow their progress.",
     status: "Live",
-    urlDomain: "urbanreport.vercel.app",
     highlight: "HTML5 Canvas pre-processing shrinking image payloads by 70% to prevent connection failures.",
     timeline: "2026",
     impact: "70% size compression",
     achievement: "Client-side image scaling",
-    metricPills: ["React.js", "Tailwind CSS", "Firebase", "Canvas API", "Real-time Tracking", "PWA"],
     whatIBuilt: [
       "Realtime ticket logging and status updates using Firebase Auth & Firestore.",
       "Client-side image scaling utilizing HTML5 Canvas context scaling.",
       "Mobile-first responsive report form with status trackers and admin tools."
     ],
-    problemStatement: "Municipal reporting apps fail in the field because users try to upload high-resolution 12-megapixel images over weak 3G/LTE signals, leading to timed-out requests.",
-    solution: "Implemented local pre-processing using HTML5 Canvas to downscale and compress images directly in the browser. Payloads are shrunk by 70% before hitting the Firebase Storage pipeline.",
+    problemStatement: "A resident reporting a broken street light might have a large phone photo and a weak connection.",
+    solution: "I built a mobile reporting form and an admin board. Residents can follow a report from submission through review to resolution.",
     architectureSteps: ["Canvas Compressor", "Firebase Upload Queue", "Firestore Sync Engine", "Admin Status Board"],
-    engineeringDecisions: "Executed canvas downscaling in the browser to reduce cloud server costs and ensure compatibility with weak cell signals.",
+    engineeringDecisions: "I resized photos in the browser before uploading them to Firebase. That reduces the amount of data each report needs to send.",
     futureImprovements: "Introduce offline localForage storage logging reports when connectivity is lost.",
     metrics: [
       { label: "Compression", val: "70%" },
@@ -218,27 +212,26 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "melody",
-    figNum: "05",
     title: "Melody Premium",
     tag: "HOISTED PLAYBACK STATE & PWA",
     image: "/music.webp",
-    description: "Developed a music streaming web app with glassmorphic UI and PWA support for mobile-first experience.",
+    visualCaption: "Entry screen for the Melody music player",
+    imageAlt: "The Sound as Space opening screen with Enter and Discover actions",
+    description: "A web music player that keeps the queue playing while listeners browse.",
     status: "Live",
-    urlDomain: "meldmusic.vercel.app",
     highlight: "Hoisted Zustand audio playback maintaining uninterrupted playback during navigation.",
     timeline: "2026",
     impact: "Instant state sync",
     achievement: "Zustand audio hoisting",
-    metricPills: ["React 19", "Tailwind CSS", "Firebase Auth", "Zustand", "Axios", "Vite"],
     whatIBuilt: [
       "Integrated JioSaavn API for high-quality audio fetching and recommendations.",
       "Firebase Auth with Google Login integration.",
       "Zustand store tracking persistent queues, volumes, and routes."
     ],
-    problemStatement: "Standard web music players interrupt audio playback during page navigation or fail when network bandwidth fluctuates, resulting in a choppy listening experience.",
-    solution: "Hoisted the audio playback engine to a global React context backed by Zustand for state tracking. Service workers pre-cache adjacent tracks, enabling zero-latency track switches.",
+    problemStatement: "Navigating away from a player page can interrupt a song and lose the current queue.",
+    solution: "I built a streaming player with playlists, lyrics, and a shared queue that stays available across pages.",
     architectureSteps: ["Zustand Media Store", "HTML5 Audio Engine", "Service Worker Pre-caching", "Saavn API Sync"],
-    engineeringDecisions: "Used Zustand instead of Redux Toolkit for audio hoisting. Zustand's atomic state selectors prevented unnecessary re-renders of the dynamic player control elements and canvas visualizers during active playback.",
+    engineeringDecisions: "I placed the audio engine above the page routes and used Zustand for playback state. Changing screens keeps the same audio element alive.",
     futureImprovements: "Introduce real-time collaborative listening sessions using WebRTC data channels for low-latency state synchronization.",
     metrics: [
       { label: "Track Index", val: "10M+" },

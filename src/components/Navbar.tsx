@@ -1,163 +1,46 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, m, useReducedMotion, useScroll } from "motion/react";
-import { springs, stagger } from "../motion.theme";
-import { useLenis } from "../hooks/useLenis";
+import { useRef, useState } from "react";
+import { m } from "motion/react";
+import { Moon, Sun, X } from "lucide-react";
 
-const links = [
-  { label: "Work", href: "#projects" },
-  { label: "Tools", href: "#tools" },
-  { label: "Experience", href: "#experience" },
-  { label: "About", href: "#about" },
-  { label: "Blog", href: "#blog" },
-  { label: "Contact", href: "#contact" }
+const destinations = [
+  ["Selected work", "#projects"], ["Experience", "#experience"],
+  ["About", "#about"], ["Skills", "#tools"], ["Publications", "#blog"],
+  ["Resume", "/resume"], ["Contact", "#contact"],
 ];
 
 export default function Navbar() {
-  const [menu, setMenu] = useState(false);
-  const [active, setActive] = useState("home");
-  const { scrollYProgress } = useScroll();
-  const reduce = useReducedMotion();
-  const lenis = useLenis();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme === "light");
 
-  useEffect(() => {
-    const handleScroll = () => {
-      // Scroll origin threshold: reset active landmark and normalize URI state
-      if (window.scrollY < 160) {
-        setActive("home");
-        if (window.location.hash) {
-          window.history.replaceState(null, "", window.location.pathname);
-        }
-        return;
-      }
-
-      const sections = ["projects", "tools", "experience", "about", "blog", "contact"];
-      const scrollPos = window.scrollY + 220;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el) {
-          const top = el.offsetTop;
-          if (scrollPos >= top) {
-            setActive(sections[i]);
-            return;
-          }
-        }
-      }
-      setActive("home");
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.classList.toggle("menu-open", menu);
-    return () => document.body.classList.remove("menu-open");
-  }, [menu]);
-
-  const close = () => setMenu(false);
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    close();
-    document.body.classList.remove("menu-open");
-    if (href.startsWith("#")) {
-      e.preventDefault();
-      const target = document.querySelector(href);
-      if (target) {
-        if (lenis) {
-          // Kinetic scroll dispatcher with automatic scroll-margin compensation
-          lenis.scrollTo(target as HTMLElement, { offset: 0 });
-        } else {
-          const navOffset = window.innerWidth <= 768 ? -60 : -72;
-          const top = (target as HTMLElement).getBoundingClientRect().top + window.scrollY + navOffset;
-          window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
-        }
-      }
-    }
-  };
-
-  const handleBrandClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    close();
-    document.body.classList.remove("menu-open");
-    e.preventDefault();
-    if (lenis) {
-      lenis.scrollTo(0);
-    } else {
-      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    }
-    if (window.location.hash) {
-      window.history.replaceState(null, "", window.location.pathname);
-    }
-  };
-
+  function toggleTheme() {
+    const theme = light ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#10100f" : "#f7f4ec");
+    setLight(!light);
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch { /* Keep the current session usable when storage is blocked. */ }
+  }
   return (
-    <>
-      <m.div className="page-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
-      <header className="nav-wrap">
-        <nav className="nav-pill" aria-label="Main navigation">
-          <a className="nav-brand hidden md:inline-block" href="/#home" onClick={handleBrandClick}>
-            TA<span className="accent">.</span>
-          </a>
-          <div className="nav-links">
-            {links.map((item) => (
-              <a
-                key={item.href}
-                className="nav-link"
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                aria-current={active === item.href.slice(1) ? "location" : undefined}
-              >
-                {item.label}
-                {active === item.href.slice(1) && (
-                  <m.span layoutId="nav-active" className="nav-indicator" transition={springs.ui} />
-                )}
-              </a>
+    <header className="quiet-nav">
+      <a href="/#home" aria-label="Tushal Anand, home">Tushal Anand</a>
+      <button aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Menu <span aria-hidden="true">☰</span></button>
+      <dialog ref={dialog} className="menu-sheet" aria-label="Portfolio navigation"
+        onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+        <div className="menu-inner">
+          <button autoFocus aria-label="Close menu" onClick={() => dialog.current?.close()}><X size={20} /></button>
+          <nav aria-label="Portfolio sections">
+            {destinations.map(([name, href], index) => (
+              <a key={href} href={href.startsWith("#") ? "/" + href : href} style={{ animationDelay: index * 30 + "ms" }} onClick={() => dialog.current?.close()}>{name}</a>
             ))}
-          </div>
-          <button
-            className="menu-toggle"
-            aria-label={menu ? "Close menu" : "Open menu"}
-            aria-expanded={menu}
-            onClick={() => setMenu(!menu)}
-          >
-            <span className="menu-label">{menu ? "CLOSE" : "MENU"}</span>
-            <i />
-            <i />
+          </nav>
+          <m.a href="https://github.com/pandeYtushal">GitHub ↗</m.a>
+          <a href="https://www.linkedin.com/in/tushal-anand18/">LinkedIn ↗</a>
+          <button className="theme-switch" type="button" role="switch" aria-label="Light theme" aria-checked={light} onClick={toggleTheme}>
+            {light ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
           </button>
-        </nav>
-      </header>
-      <AnimatePresence>
-        {menu && (
-          <m.div
-            className="mobile-menu"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div className="mobile-menu-top">
-              <span>TUSHAL ANAND</span>
-              <button onClick={close}>CLOSE ×</button>
-            </div>
-            <div className="mobile-menu-links">
-              {links.map((item, i) => (
-                <m.a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  initial={reduce ? false : { y: 24, opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ ...springs.ui, delay: i * stagger }}
-                >
-                  {item.label}
-                  <span>↗</span>
-                </m.a>
-              ))}
-            </div>
-            <p>SOFTWARE ENGINEER · INDIA</p>
-          </m.div>
-        )}
-      </AnimatePresence>
-    </>
+        </div>
+      </dialog>
+    </header>
   );
 }

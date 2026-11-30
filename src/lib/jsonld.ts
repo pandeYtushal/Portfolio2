@@ -1,12 +1,6 @@
-/**
- * jsonld.ts
- * Typed JSON-LD structured data builders for the portfolio.
- * Only accurate, verifiable information is included.
- */
 
 const BASE_URL = "https://tushal.site";
 
-/** Person schema — represents Tushal Anand's professional identity */
 export function personSchema() {
   return {
     "@context": "https://schema.org",
@@ -48,7 +42,6 @@ export function personSchema() {
   };
 }
 
-/** WebSite schema — represents the portfolio website */
 export function websiteSchema() {
   return {
     "@context": "https://schema.org",
@@ -66,7 +59,6 @@ export function websiteSchema() {
   };
 }
 
-/** SoftwareApplication schema — for individual project pages */
 export function softwareApplicationSchema(project: {
   title: string;
   description: string;
@@ -97,7 +89,6 @@ export function softwareApplicationSchema(project: {
   };
 }
 
-/** BreadcrumbList schema for project detail pages */
 export function breadcrumbSchema(projectTitle: string, projectSlug: string) {
   return {
     "@context": "https://schema.org",

@@ -1,0 +1,28 @@
+.selected-work { width:min(90%,1440px); margin:auto; padding-block:clamp(3rem,6vw,7rem); }
+.selected-work h2 { margin:0 0 1.4rem; font:500 clamp(2.1rem,4vw,4rem)/1.05 var(--font-display); letter-spacing:-.055em; }
+.work-plate { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0,1.4fr); align-items:center; gap:clamp(1.5rem,4vw,4rem); padding:clamp(1.5rem,4vw,4rem); background:#dbddcd; color:#22251c; }
+.work-plate:hover,.work-entry:hover { text-decoration:none; }
+.plate-copy small { font-size:.85rem; }
+.plate-copy h3 { margin:.18em 0; font:italic 400 clamp(4.5rem,8vw,9rem)/.94 "Instrument Serif",Georgia,serif; }
+.plate-copy p { max-width:30ch; line-height:1.55; }
+.plate-copy span { display:inline-block; margin-top:1.6rem; font-weight:550; text-decoration:underline; text-underline-offset:.3em; }
+.plate-image { overflow:hidden; background:#10120e; box-shadow:0 12px 32px #25291925; }
+.plate-image img { display:block; width:100%; }
+.work-directory { margin-top:clamp(1rem,3vw,3rem); }
+.work-entry { display:grid; grid-template-columns:clamp(5rem,12vw,11rem) 1fr 1fr auto; gap:clamp(1rem,3vw,3rem); align-items:center; padding:1.2rem 0; border-bottom:1px solid #ffffff28; }
+.work-entry img,.entry-flow { width:100%; aspect-ratio:16/9; object-fit:cover; }
+.entry-flow { display:grid; place-content:center; background:#33252b; color:#edddd5; font-size:clamp(.62rem,.9vw,.85rem); }
+.work-entry h3 { font:500 clamp(1.35rem,2.5vw,2.6rem)/1.15 var(--font-display); letter-spacing:-.045em; }
+.work-entry p { color:#bcbab2; line-height:1.5; max-width:37ch; }
+.entry-arrow { font-size:1.4rem; transition:transform .2s ease; }
+.work-entry:is(:hover,:focus-visible) .entry-arrow { transform:translate(2px,-2px); }
+@media(max-width:760px) {
+  .work-plate { grid-template-columns:1fr; }
+  .plate-image { grid-row:1; }
+  .plate-copy h3 { font-size:4.2rem; }
+  .plate-copy p { max-width:42ch; }
+  .work-entry { grid-template-columns:4.8rem 1fr auto; gap:.4rem .9rem; }
+  .work-entry img,.entry-flow { grid-row:span 2; align-self:start; }
+  .work-entry p { grid-column:2; font-size:.88rem; }
+  .entry-arrow { grid-area:1/3; }
+}

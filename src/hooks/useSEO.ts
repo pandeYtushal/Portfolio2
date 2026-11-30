@@ -14,10 +14,6 @@ interface SEOMeta {
   noindex?: boolean;
 }
 
-/**
- * useSEO — lightweight hook that imperatively updates <head> for every route.
- * No library dependency. Runs after paint so it never blocks rendering.
- */
 export function useSEO({
   title,
   description,
@@ -27,10 +23,8 @@ export function useSEO({
   noindex = false,
 }: SEOMeta) {
   useEffect(() => {
-    // ── Title ──────────────────────────────────────────────
     document.title = title;
 
-    // ── Helper: upsert a <meta> tag ────────────────────────
     const setMeta = (selector: string, attr: string, value: string) => {
       let el = document.querySelector<HTMLMetaElement>(selector);
       if (!el) {
@@ -42,7 +36,6 @@ export function useSEO({
       el.setAttribute("content", value);
     };
 
-    // ── Helper: upsert a <link> tag ────────────────────────
     const setLink = (rel: string, href: string) => {
       let el = document.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
       if (!el) {
@@ -53,7 +46,6 @@ export function useSEO({
       el.setAttribute("href", href);
     };
 
-    // ── Standard meta ─────────────────────────────────────
     setMeta('meta[name="description"]', 'name="description"', description);
     setMeta(
       'meta[name="robots"]',
@@ -63,10 +55,8 @@ export function useSEO({
         : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     );
 
-    // ── Canonical ─────────────────────────────────────────
     setLink("canonical", canonical);
 
-    // ── Open Graph ────────────────────────────────────────
     setMeta('meta[property="og:type"]', 'property="og:type"', ogType);
     setMeta('meta[property="og:url"]', 'property="og:url"', canonical);
     setMeta('meta[property="og:title"]', 'property="og:title"', title);
@@ -76,7 +66,6 @@ export function useSEO({
     setMeta('meta[property="og:image:height"]', 'property="og:image:height"', "630");
     setMeta('meta[property="og:site_name"]', 'property="og:site_name"', SITE_NAME);
 
-    // ── Twitter / X Card ──────────────────────────────────
     setMeta('meta[name="twitter:card"]', 'name="twitter:card"', "summary_large_image");
     setMeta('meta[name="twitter:url"]', 'name="twitter:url"', canonical);
     setMeta('meta[name="twitter:title"]', 'name="twitter:title"', title);
@@ -86,11 +75,10 @@ export function useSEO({
     setMeta('meta[name="twitter:site"]', 'name="twitter:site"', TWITTER_HANDLE);
 
     return () => {
-      // Reset to site defaults on unmount so stale meta never leaks
       document.title = SITE_NAME;
     };
   }, [title, description, canonical, ogImage, ogType, noindex]);
 }
 
-export { BASE_URL, DEFAULT_OG_IMAGE, SITE_NAME };
+export { BASE_URL };
 

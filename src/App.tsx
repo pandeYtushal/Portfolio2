@@ -3,8 +3,9 @@ import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { LenisProvider } from "./lib/LenisContext";
 import { useLenis } from "./hooks/useLenis";
-import CommandPalette from "./components/CommandPalette";
 import BackToTop from "./components/BackToTop";
+import CommandPalette from "./components/CommandPalette";
+
 
 const Home = lazy(() => import("./pages/Home"));
 const ProjectPage = lazy(() => import("./pages/ProjectPage"));
@@ -43,8 +44,9 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation}>
         <LenisProvider>
-          <div className="site-shell bg-grain">
+          <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a>
             <RouteContent />
+            
             <BackToTop />
             <CommandPalette />
           </div>
@@ -53,3 +55,5 @@ export default function App() {
     </MotionConfig>
   );
 }
+
+

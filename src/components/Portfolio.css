@@ -1,0 +1,33 @@
+.portfolio-cover {
+  --paper: #f5e8ce;
+  padding: clamp(6.8rem, 9vw, 9rem) var(--pad) 0;
+  background-color: #100f0e;
+  color: var(--paper);
+}
+.cover-copy { max-width: 1440px; margin: auto; }
+.cover-role { font: 500 .8rem/1.5 var(--font-mono); }
+.cover-role { display:flex; align-items:center; gap:.65rem; }
+.cover-role::before { content:""; width:.55rem; height:.55rem; background:var(--accent); border-radius:50%; }
+.cover-copy h1 {
+  margin: .4rem 0 .22em;
+  font: 500 clamp(3.1rem, 12.8vw, 12rem)/.96 var(--font-display);
+  letter-spacing: -.085em;
+}
+.cover-art {
+  min-height: clamp(15rem, 28vw, 27rem);
+  background: #590e15 url("/colonnade-1600.jpg") left 60% / cover no-repeat;
+  border-block: 1px solid #70534c;
+}
+.cover-caption { display:flex; justify-content:space-between; align-items:center; gap:2rem; padding:1.5rem 0; border-bottom:1px solid #51443c; }
+.cover-intro { max-width:49ch; margin:0; font-size:clamp(1rem,1.4vw,1.25rem); line-height:1.55; }
+.cover-links { display:flex; gap:.4rem 1.15rem; flex-wrap:wrap; align-items:center; }
+.cover-links a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.3em; }
+.cover-links a:first-child { padding:0 1rem; background:var(--accent); color:#171109; text-decoration:none; }
+.cover-links a:hover { color:var(--accent); }
+.cover-links a:first-child:hover { color:#171109; background:#fff4dc; }
+.civic-steps { width:100%; aspect-ratio:16/9; object-fit:cover; }
+.civic-steps { display:grid; place-items:center; background:#432327; color:#ffe6ad; }
+@media (max-width:800px) {
+  .cover-caption { align-items:flex-start; flex-direction:column; gap:.8rem; }
+  .cover-art { background-image:url("/colonnade-800.jpg"); }
+}

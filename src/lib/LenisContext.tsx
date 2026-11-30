@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Lenis from "lenis";
-import { LenisContext } from "./LenisStore";
+import { LenisContext } from "../hooks/useLenis";
 export function LenisProvider({ children }: { children: ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
   useEffect(() => {

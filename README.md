@@ -15,6 +15,3 @@ A dark, responsive portfolio built with React 18, TypeScript, Vite, Tailwind CSS
 - `/resume` — resume and education
 - `*` — not found
 
-## Motion
-
-Spring settings and the shared non-spring easing are defined in `src/motion.theme.ts`. Reduced-motion preferences disable the marquee and hero typing sequence.
