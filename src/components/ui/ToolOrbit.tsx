@@ -439,33 +439,24 @@ export function ToolOrbit({ items, className }: ToolOrbitProps) {
           <button
             type="button"
             onClick={() => setFxEnabled(!fxEnabled)}
-            className={cn(
-              "group inline-flex items-center gap-2 px-2.5 py-1 rounded-none border transition-all select-none cursor-pointer",
-              fxEnabled
-                ? "bg-[#181512] border-[#ffdc18]/60 text-white shadow-sm"
-                : "bg-[#141418] border-white/10 text-neutral-400 hover:border-white/20 hover:text-white"
-            )}
+            className="group inline-flex items-center gap-2 select-none cursor-pointer focus:outline-none"
             role="switch"
             aria-checked={fxEnabled}
             aria-label="Toggle depth-of-field lens blur"
           >
-            <span className="font-mono text-[10px] font-semibold tracking-wider shrink-0 text-neutral-300 group-hover:text-white transition-colors">
+            <span className="font-mono text-xs font-semibold tracking-wider text-neutral-400 group-hover:text-white transition-colors">
               FX
             </span>
             <div
               className={cn(
-                "relative inline-flex h-3.5 w-6 shrink-0 rounded-none border p-[1px] transition-colors duration-200",
-                fxEnabled
-                  ? "bg-[#ffdc18]/20 border-[#ffdc18]"
-                  : "bg-neutral-900 border-neutral-700"
+                "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ease-in-out",
+                fxEnabled ? "bg-[#34d399]" : "bg-neutral-700"
               )}
             >
               <span
                 className={cn(
-                  "inline-block h-full w-2.5 rounded-none transition-transform duration-200 ease-out",
-                  fxEnabled
-                    ? "translate-x-2.5 bg-[#ffdc18] shadow-[0_0_6px_rgba(255,220,24,0.6)]"
-                    : "translate-x-0 bg-neutral-500 group-hover:bg-neutral-400"
+                  "pointer-events-none inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-200 ease-in-out",
+                  fxEnabled ? "translate-x-4" : "translate-x-0"
                 )}
               />
             </div>

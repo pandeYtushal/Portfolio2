@@ -4,12 +4,11 @@ import { springs, stagger } from "../motion.theme";
 import { useLenis } from "../hooks/useLenis";
 import { Button, Typography } from "@cred/neopop-web/lib/components";
 import { fontNameSpaces } from "@cred/neopop-web/lib/primitives";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function Hero() {
   const reduce = useReducedMotion();
   const lenis = useLenis();
-  const navigate = useNavigate();
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isArtworkReady, setIsArtworkReady] = useState(false);
@@ -121,7 +120,7 @@ export default function Hero() {
         <div className="eyebrow flex items-center gap-2 flex-wrap">
           <span className="live-dot shrink-0" />
           <Typography {...fontNameSpaces.tc10b} color="#9e9e9b">
-            AVAILABLE FOR SELECT PROJECTS <span className="opacity-40">INDIA · IST</span>
+            OPEN TO SOFTWARE ENGINEERING ROLES <span className="opacity-40">INDIA · IST</span>
           </Typography>
         </div>
 
@@ -152,7 +151,7 @@ export default function Hero() {
             color="#b2b2ad"
             style={{ maxWidth: "48ch", lineHeight: 1.6, marginBottom: "1.35rem" }}
           >
-            I’m Tushal, a software engineer building thoughtful web and desktop products, from the first interface to the systems behind it.
+            I’m a software engineer in India looking for my next role. I build web apps with React and TypeScript. For Pulse, I used Rust to bring media controls and notifications together on Windows.
           </Typography>
 
           <div className="hero-actions flex items-center gap-3 sm:gap-4 flex-wrap">
@@ -165,15 +164,12 @@ export default function Hero() {
             >
               View work ↘
             </Button>
-            <Button
-              variant="secondary"
-              kind="elevated"
-              size="medium"
-              colorMode="dark"
-              onClick={() => navigate("/resume")}
-            >
-              Resume ↗
-            </Button>
+            <Link className="hero-resume-link" to="/resume">
+              View resume
+            </Link>
+            <a className="button button-quiet" href="mailto:tushalanand4@gmail.com">
+              <span>Email me</span>
+            </a>
           </div>
         </div>
       </div>

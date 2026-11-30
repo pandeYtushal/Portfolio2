@@ -25,6 +25,6 @@ function StructuredData() {
 }
 
 export default function Home() {
-  useSEO({ title: "Tushal Anand", description: "Software engineer building useful systems with C++, React, and AI agents.", canonical: `${BASE_URL}/`, ogImage: `${BASE_URL}/avtar.webp` });
-  return <><StructuredData /><Navbar /><main id="main-content" tabIndex={-1}><Hero /><Projects /><StackMarquee /><Experience /><About /><Blog /><Contact /><Footer /></main></>;
+  useSEO({ title: "Tushal Anand", description: "Explore Tushal Anand’s software engineering work in India, including React web apps and Pulse for Windows. Read case studies, view his résumé, or get in touch.", canonical: `${BASE_URL}/`, ogImage: `${BASE_URL}/avtar.webp` });
+  return <><StructuredData /><Navbar /><main id="main-content" tabIndex={-1}><Hero /><Projects /><Experience /><StackMarquee /><About /><Blog /><Contact /><Footer /></main></>;
 }
