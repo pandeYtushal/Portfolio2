@@ -12,7 +12,7 @@ interface ExperienceItem {
 
 const experience: ExperienceItem[] = [
   {
-    period: "Jan 2026 — Present",
+    period: "Aug 2026 — Present",
     company: "Freelance",
     type: "Self-employed",
     description: "Independent engineering for production client applications and specialized platforms.",
