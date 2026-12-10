@@ -15,11 +15,11 @@ const experience: ExperienceItem[] = [
     period: "Aug 2026 — Present",
     company: "Freelance",
     type: "Self-employed",
-    description: "Independent engineering for production client applications and specialized platforms.",
+    description: "I built a web portal for a private practice where patients and doctors can schedule consultations and track medical records.",
     project: {
       title: "Private Practice & Patient Care Portal",
       description:
-        "Architected a full-stack clinical practice web platform featuring dedicated patient and physician workspaces, secure consultation scheduling, medical record tracking, and responsive care management workflows.",
+        "I built separate workspaces for patients and physicians and connected both to the scheduling and medical record systems.",
     },
     highlights: ["Patient & Doctor Portals", "Consultation Scheduling", "React & TypeScript", "Full-stack integration"],
   },
@@ -28,7 +28,7 @@ const experience: ExperienceItem[] = [
     company: "Metacrafters",
     type: "Internship",
     description:
-      "Developed and deployed smart contracts, decentralized frontends, and on-chain data flows during an intensive summer program.",
+      "I deployed smart contracts and built web interfaces that read and write data on the blockchain.",
     highlights: ["Solidity & EVM", "Web3.js & Ethers.js", "DApp frontend"],
   },
 ];
@@ -37,7 +37,7 @@ export default function Experience() {
   return <section className="quiet-section" id="experience"><h2>Experience</h2>
     {experience.map(role => <article className="record" key={role.company}>
       <div><small>{role.period}</small><h3>{role.company}</h3><p>{role.type}</p></div>
-      <div><p>{role.description}</p><details><summary>Work details</summary>
+      <div><p>{role.description}</p><details><summary>Project and tools</summary>
         {role.project && <><h4>{role.project.title}</h4><p>{role.project.description}</p></>}
         <p>{role.highlights.join(" · ")}</p>
       </details></div>

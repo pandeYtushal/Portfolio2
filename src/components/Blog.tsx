@@ -51,14 +51,14 @@ export default function Blog() {
   const [lead, ...more] = articles;
   return (
     <section id="blog" className="quiet-section journal" aria-labelledby="writing-title">
-      <header><h2 id="writing-title">Writing</h2><a href="https://medium.com/@tushalpandey">All on Medium ↗</a></header>
-      <a className="journal-lead" href={lead.url}>
+      <header><h2 id="writing-title">Writing</h2><a target="_blank" rel="noopener noreferrer" href="https://medium.com/@tushalpandey">All on Medium ↗</a></header>
+      <a target="_blank" rel="noopener noreferrer" className="journal-lead" href={lead.url}>
         <img src="/ruins-1536.jpg" srcSet="/ruins-768.jpg 768w, /ruins-1536.jpg 1536w" sizes="(max-width: 760px) 90vw, 50vw" alt="" loading="lazy" />
         <div><small>{lead.date} · {lead.readTime}</small><h3>{lead.title}</h3><p>{lead.excerpt}</p><span>Read essay ↗</span></div>
       </a>
       {more.map(article => (
         <article className="journal-row" key={article.url}>
-          <small>{article.date}</small><div><h3><a href={article.url}>{article.title} ↗</a></h3>
+          <small>{article.date}</small><div><h3><a target="_blank" rel="noopener noreferrer" href={article.url}>{article.title} ↗</a></h3>
           <details><summary>Summary</summary><p>{article.excerpt}</p></details></div><small>{article.readTime}</small>
         </article>
       ))}

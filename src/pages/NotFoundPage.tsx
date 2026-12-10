@@ -8,7 +8,7 @@ export default function NotFoundPage() {
     <main id="main-content" className="not-found">
       <p className="eyebrow">404 · NOT FOUND</p>
       <h1>Nothing<br />here<span className="accent">.</span></h1>
-      <Link to="/">Back to home ↗</Link>
+      <Link target="_blank" rel="noopener noreferrer" to="/">Back to home ↗</Link>
     </main>
   );
 }

@@ -10,6 +10,7 @@ interface SEOMeta {
   description: string;
   canonical: string;
   ogImage?: string;
+  imageAlt?: string;
   ogType?: string;
   noindex?: boolean;
 }
@@ -19,6 +20,7 @@ export function useSEO({
   description,
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
+  imageAlt = "Tushal Anand",
   ogType = "website",
   noindex = false,
 }: SEOMeta) {
@@ -62,8 +64,9 @@ export function useSEO({
     setMeta('meta[property="og:title"]', 'property="og:title"', title);
     setMeta('meta[property="og:description"]', 'property="og:description"', description);
     setMeta('meta[property="og:image"]', 'property="og:image"', ogImage);
-    setMeta('meta[property="og:image:width"]', 'property="og:image:width"', "1200");
-    setMeta('meta[property="og:image:height"]', 'property="og:image:height"', "630");
+    setMeta('meta[property="og:image:alt"]', 'property="og:image:alt"', imageAlt);
+    setMeta('meta[name="twitter:image:alt"]', 'name="twitter:image:alt"', imageAlt);
+    setMeta('meta[name="title"]', 'name="title"', title);
     setMeta('meta[property="og:site_name"]', 'property="og:site_name"', SITE_NAME);
 
     setMeta('meta[name="twitter:card"]', 'name="twitter:card"', "summary_large_image");
@@ -77,7 +80,7 @@ export function useSEO({
     return () => {
       document.title = SITE_NAME;
     };
-  }, [title, description, canonical, ogImage, ogType, noindex]);
+  }, [title, description, canonical, ogImage, imageAlt, ogType, noindex]);
 }
 
 export { BASE_URL };

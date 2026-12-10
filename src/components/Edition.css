@@ -113,12 +113,17 @@ a:hover,summary:hover { text-decoration:underline; text-underline-offset:.24em; 
 .cover-scene .cover-links a:not(:first-child) { color:#fff3df; }
 .cover-scene .cover-links a:is(:hover,:focus-visible) { color:#171109; }
 @media(max-width:760px) {
-  .cover-scene { grid-template-rows:auto minmax(4rem,1fr) auto; min-height:28rem; }
-  .cover-scene .cover-art { grid-area:1/1/4/2; position:absolute; inset:0; object-position:22% center; }
-  .cover-title { grid-area:1/1; margin:1.25rem; color:#fff3df; text-shadow:0 1px 5px #27080c; }
-  .cover-title .cover-role { color:#fff3df; }
-  .cover-title h1 { font-size:clamp(2.7rem,9vw,4.5rem); }
-  .cover-scene .cover-caption { grid-area:3/1; width:100%; margin:0; background:linear-gradient(transparent,#25090ef8 15%); padding:2.3rem 1rem 1rem; }
+  .cover-scene { grid-template-rows:auto auto; }
+  .cover-scene .cover-art { position:static; grid-area:1/1; aspect-ratio:1.45; object-position:left center; }
+  .cover-title { grid-area:1/1; margin:6%; text-align:right; color:#fff3df; text-shadow:0 1px 6px #27080c; }
+  .cover-title .cover-role { justify-content:flex-end; color:inherit; font-size:.78rem; }
+  .cover-title h1 { margin:.25em 0 0; font-size:clamp(2.6rem,10vw,4.5rem); }
+  .cover-title h1 em { display:block; }
+  .cover-scene .cover-caption { grid-area:2/1; width:100%; margin:0; background:none; padding:1.25rem 0 0; color:var(--text); }
+  .cover-scene .cover-links a:not(:first-child) { color:var(--text); }
+  .cover-scene .cover-links a:hover { color:#171109; }
+  .cover-links a:first-child { background:var(--text); color:var(--bg); border-color:var(--text); }
+  .cover-links a { padding-inline:.8rem; }
 }
 
 .skills-index,.profile-spread,.journal-lead {
@@ -334,9 +339,13 @@ a:hover,summary:hover { text-decoration:underline; text-underline-offset:.24em; 
 [data-theme="light"] :is(.record,.publication,.skill-group,.journal-row,.work-entry,.case-note,.study-notes,.study-pagination,.notes-layout dl > div) { border-color:var(--line); }
 [data-theme="light"] .study-overview section { background:#ece7da; }
 [data-theme="light"] .study-overview figure { background:#e5dfd2; }
-[data-theme="light"] .portfolio-cover { --paper:#f2efe7; --accent:#eadaab; }
+@media(min-width:761px) { [data-theme="light"] .portfolio-cover { --paper:#f2efe7; --accent:#eadaab; } }
 [data-theme="light"] :is(.profile-spread,.journal-lead) :is(p,small) { color:inherit; }
 [data-theme="light"] :is(.contact-copy,.command-palette,.scroll-return) { --accent:#eadaab; }
 [data-theme="light"] .command-palette { --text:#f2efe7; --muted:#bbb7af; --line:#ffffff29; color:var(--text); color-scheme:dark; }
 [data-theme="light"] :is(.study-live,.journal header a,.cv-page > a:not(.cv-back)) { color:var(--accent); }
 [data-theme="light"] .skip-link,[data-theme="light"] ::selection { background:var(--accent); color:#fff; }
+@media(max-width:760px) {
+  .cover-scene .cover-links a:is(:hover,:focus-visible) { background:var(--accent); color:var(--bg); }
+}
+.notes-layout dd { text-align:right; overflow-wrap:anywhere; }

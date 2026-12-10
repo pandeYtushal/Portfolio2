@@ -65,9 +65,9 @@ export function softwareApplicationSchema(project: {
   url: string;
   image: string;
   tech: string[];
-  status: string;
+  platform: string;
   link: string;
-  source: string;
+  source?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -77,7 +77,7 @@ export function softwareApplicationSchema(project: {
     url: project.url,
     image: `${BASE_URL}${project.image}`,
     applicationCategory: "DeveloperApplication",
-    operatingSystem: "Web",
+    operatingSystem: project.platform,
     author: {
       "@type": "Person",
       name: "Tushal Anand",

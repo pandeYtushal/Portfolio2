@@ -10,10 +10,10 @@ export default function Hero() {
         {/* React 18 forwards the lowercase image priority attribute to the browser. */}
         <img className="cover-art" src="/colonnade-1600.jpg" srcSet="/colonnade-800.jpg 800w, /colonnade-1600.jpg 1600w" sizes="94vw" alt="" {...{ fetchpriority: 'high' }} />
         <div className="cover-caption">
-          <p className="cover-intro">I started programming in C and C++. Today I build web apps with React and TypeScript and desktop tools like Pulse for Windows. I’m looking for my next software engineering role.</p>
+          <p className="cover-intro">I build React and TypeScript web apps and Windows tools like Pulse. I’m open to software engineering roles.</p>
           <nav aria-label="Explore my portfolio" className="cover-links">
-            <a href="#projects">View work</a>
-            <Link to="/resume">View resume</Link>
+            <a target="_blank" rel="noopener noreferrer" href="#projects">View work</a>
+            <Link target="_blank" rel="noopener noreferrer" to="/resume">View resume</Link>
           </nav>
           </div>
         </div>

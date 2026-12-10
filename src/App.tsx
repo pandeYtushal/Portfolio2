@@ -12,23 +12,28 @@ const ProjectPage = lazy(() => import("./pages/ProjectPage"));
 const ResumePage = lazy(() => import("./pages/ResumePage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
-function RouteContent() {
+function ScrollToRoute() {
   const location = useLocation();
   const lenis = useLenis();
 
   useEffect(() => {
     if (location.hash) {
-      const el = document.querySelector(location.hash);
+      const el = document.getElementById(location.hash.slice(1));
       if (el) {
-        lenis?.scrollTo(el as HTMLElement, { offset: 0 });
+        lenis?.scrollTo(el, { offset: 0 });
       }
     } else {
       lenis?.scrollTo(0, { immediate: true });
     }
   }, [location.pathname, location.hash, lenis]);
 
+  return null;
+}
+
+function RouteContent() {
   return (
     <Suspense fallback={<div className="route-loading" aria-label="Loading page" />}>
+      <ScrollToRoute />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/resume" element={<ResumePage />} />

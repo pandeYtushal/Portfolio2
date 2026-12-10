@@ -29,3 +29,6 @@ body { background-color:#090909; background-image:linear-gradient(90deg,transpar
 @media (max-width:700px) { .command-layer { padding-top:max(1rem,env(safe-area-inset-top)); align-items:start; } .command-palette { margin-top:3.8rem; } }
 .not-found h1 { font-size:clamp(3.5rem,10vw,8rem); line-height:.85; }
 .not-found a { display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; background:var(--paper); color:var(--bg); }
+.command-layer:not([open]) { display:none; }
+dialog.command-layer { margin:0; width:100%; max-width:none; height:100dvh; max-height:none; border:0; color:var(--paper); }
+.command-results button:focus-visible { outline-offset:-3px; }

@@ -5,7 +5,7 @@ export default function About() {
       <div>
         <h2 id="profile-title">About me</h2>
         <p className="profile-opening">I started with <em>C and C++.</em></p>
-        <p>Learning how memory works and how data moves still shapes the way I build interfaces. These days I work on web and desktop software, from browser agents to the Windows services behind Pulse.</p>
+        <p>I still like tracing what happens between a click and the screen changing. For Pulse, that meant following a playback event from Windows into React. For Hunter, it meant checking how a page responded before the next action.</p>
         <div className="profile-byline">
           <img src="/avtar-320.webp" width="52" height="52" loading="lazy" alt="Portrait of Tushal Anand" />
           <div><strong>Tushal Anand</strong><small>Chandigarh University · Mohali, India</small></div>

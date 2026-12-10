@@ -112,7 +112,6 @@ Technical contributions:
 - Local Cache Database
 - Chrome Extension Core
 
-Metrics: 94% target accuracy, <1.2s fill speed, 88% autofill rate
 
 Technologies: JavaScript, Chrome Extensions API, Manifest V3, Gemini API, OpenAI API, Vision Models, IndexedDB
 
@@ -130,7 +129,7 @@ Timeline: 2026
 
 Problem: Municipal reporting apps fail in the field because users try to upload high-resolution images over weak 3G/LTE signals, leading to timed-out requests.
 
-Solution: Implemented local pre-processing using HTML5 Canvas to downscale and compress images directly in the browser. Payloads are shrunk by 70% before hitting the Firebase Storage pipeline.
+Solution: Implemented local pre-processing using HTML5 Canvas to downscale and compress images directly in the browser.
 
 Architecture: Canvas Compressor → Firebase Upload Queue → Firestore Sync Engine → Admin Status Board
 
@@ -139,7 +138,6 @@ Technical contributions:
 - Client-side image scaling utilising HTML5 Canvas context scaling.
 - Mobile-first responsive report form with status trackers and admin tools.
 
-Metrics: 70% size compression, <50ms alert latency, Realtime sync engine
 
 Technologies: React.js, Tailwind CSS, Firebase Authentication, Firestore, Firebase Storage, JavaScript (ES6+)
 
@@ -166,7 +164,6 @@ Technical contributions:
 - Firebase Auth with Google Login integration.
 - Zustand store tracking persistent queues, volumes, and routes.
 
-Metrics: 10M+ track index, Zustand state sync, <0.3s load latency
 
 Technologies: React 19, Tailwind CSS, Zustand, Firebase Auth, JioSaavn API, Axios, Vite
 

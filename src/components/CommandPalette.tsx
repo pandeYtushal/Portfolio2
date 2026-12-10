@@ -1,41 +1,76 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { useNavigate } from "react-router-dom";
 import { PROJECTS_DATA } from "../data/projects";
 
-type Command = { label: string; hint: string; run: () => void };
+const commands = [
+  { label: "Selected work", path: "/#projects" },
+  { label: "Experience", path: "/#experience" },
+  { label: "Technical skills", path: "/#tools" },
+  { label: "About", path: "/#about" },
+  { label: "Publications", path: "/#blog" },
+  { label: "Contact", path: "/#contact" },
+  { label: "Resume", path: "/resume" },
+  ...PROJECTS_DATA.map(project => ({ label: project.title, path: "/project/" + project.id })),
+];
 
 export default function CommandPalette() {
-  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
-  const input = useRef<HTMLInputElement>(null);
-  const navigate = useNavigate();
-  const reduce = useReducedMotion();
-  const close = () => { setOpen(false); setQuery(""); };
-  const go = (hash: string) => { navigate({ pathname: "/", hash }); close(); };
-  const commands: Command[] = [
-    { label: "Go to work", hint: "#projects", run: () => go("#projects") },
-    { label: "Go to tools", hint: "#tools", run: () => go("#tools") },
-    { label: "Go to experience", hint: "#experience", run: () => go("#experience") },
-    { label: "Go to about", hint: "#about", run: () => go("#about") },
-    { label: "Go to blog", hint: "#blog", run: () => go("#blog") },
-    { label: "Go to contact", hint: "#contact", run: () => go("#contact") },
-    ...PROJECTS_DATA.map(project => ({ label: `Open ${project.title}`, hint: "Case study", run: () => { navigate(`/project/${project.id}`); close(); } })),
-  ];
-  const results = commands.filter(command => command.label.toLowerCase().includes(query.toLowerCase()) || command.hint.toLowerCase().includes(query.toLowerCase()));
+  const results = commands.filter(({ label, path }) =>
+    (label + " " + path).toLowerCase().includes(query.trim().toLowerCase())
+  );
 
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      const editing = target?.matches("input, textarea, [contenteditable='true']");
-      if (event.key === "Escape") close();
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setOpen(value => !value); }
-      if (event.key === "/" && !editing) { event.preventDefault(); setOpen(true); }
-    };
+    function onKey(event: KeyboardEvent) {
+      const shortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+      const editing = event.target instanceof HTMLElement &&
+        (event.target.isContentEditable || event.target.matches("input, textarea, select"));
+      if (!shortcut && (event.key !== "/" || editing)) return;
+      if (event.repeat || document.querySelector(".menu-sheet[open]")) return;
+      event.preventDefault();
+      if (dialog.current?.open) dialog.current.close();
+      else dialog.current?.showModal();
+    }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  useEffect(() => { if (open) window.setTimeout(() => input.current?.focus(), 0); }, [open]);
 
-  return <AnimatePresence>{open && <m.div className="command-layer" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={close}><m.section className="command-palette" role="dialog" aria-modal="true" aria-label="Command palette" initial={reduce ? false : { opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }} transition={{ type: "spring", stiffness: 250, damping: 28 }} onMouseDown={event => event.stopPropagation()}><div className="command-search"><span>/</span><input ref={input} value={query} onChange={event => setQuery(event.target.value)} placeholder="Search commands" aria-label="Search commands" /><kbd>ESC</kbd></div><div className="command-results">{results.map(command => <button key={command.label} type="button" onClick={command.run}><span>{command.label}</span><small>{command.hint}</small></button>)}{results.length === 0 && <p>No matching command.</p>}</div><footer><span>⌘ K</span><span>Navigate</span><span>↵ Select</span></footer></m.section></m.div>}</AnimatePresence>;
+  function go(path: string) {
+    dialog.current?.close();
+    window.open(path, "_blank", "noopener,noreferrer");
+  }
+
+  return (
+    <dialog ref={dialog} className="command-layer" aria-label="Command palette"
+      onClose={() => setQuery("")}
+      onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}
+      onKeyDown={event => {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        event.preventDefault();
+        const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("input, button"));
+        const current = items.indexOf(document.activeElement as HTMLElement);
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        items[(current + step + items.length) % items.length].focus();
+      }}>
+      <div className="command-palette">
+        <div className="command-search">
+          <span>/</span>
+          <input autoFocus value={query} onChange={event => setQuery(event.target.value)}
+            onKeyDown={event => {
+              if (event.key === "Enter" && results.length && !event.nativeEvent.isComposing) go(results[0].path);
+            }}
+            placeholder="Search commands" aria-label="Search commands" />
+          <kbd>ESC</kbd>
+        </div>
+        <div className="command-results" data-lenis-prevent="">
+          {results.map(({ label, path }) => (
+            <button key={path} type="button" onClick={() => go(path)}>
+              <span>{label}</span><small>{path.startsWith("/project/") ? "Case study" : path}</small>
+            </button>
+          ))}
+          {!results.length && <p role="status">No matching command.</p>}
+        </div>
+        <footer>↑ ↓ Navigate · Enter Select · Esc Close</footer>
+      </div>
+    </dialog>
+  );
 }

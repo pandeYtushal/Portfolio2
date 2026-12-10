@@ -19,9 +19,9 @@ function ProjectStructuredData({ project }: { project: Project }) {
       url: `${BASE_URL}/project/${project.id}`,
       image: project.image,
       tech: project.fullTech,
-      status: project.status,
+      platform: project.id === "pulse" ? "Windows" : "Web",
       link: project.link,
-      source: project.source,
+      source: project.profileLink ? undefined : project.source,
     });
     const bcSchema = breadcrumbSchema(project.title, project.id);
 
@@ -69,6 +69,7 @@ export const ProjectPage = () => {
           canonical: `${BASE_URL}/project/${project.id}`,
           ogImage: `${BASE_URL}${project.image}`,
           ogType: "article",
+          imageAlt: project.imageAlt ?? project.title,
         }
       : {
           title: "Project Not Found | Tushal Anand",
@@ -78,7 +79,7 @@ export const ProjectPage = () => {
         }
   );
 
-  if (!project) return <main className="quiet-section"><h1>Project not found</h1><Link to="/#projects">Back to work</Link></main>;
+  if (!project) return <main className="quiet-section"><h1>Project not found</h1><Link target="_blank" rel="noopener noreferrer" to="/#projects">Back to work</Link></main>;
 
   const imageBase = project.image.replace(/\.webp$/, "");
   const imageWidth = project.id === "pulse" ? 1600 : 1440;
@@ -86,7 +87,7 @@ export const ProjectPage = () => {
   return <><ProjectStructuredData project={project} /><Navbar />
     <main className="quiet-section study" id="main-content" tabIndex={-1}>
       <header className="study-intro">
-        <Link to="/#projects">← Selected work</Link>
+        <Link target="_blank" rel="noopener noreferrer" to="/#projects">← Selected work</Link>
         <h1>{project.title}</h1>
         <p>{project.description}</p>
       </header>
@@ -133,12 +134,12 @@ export const ProjectPage = () => {
         </div>
       </details>
       <div className="study-links study-actions">
-        <a className="study-live" href={project.link}>Live project ↗</a>
-        <a href={project.source}>Source ↗</a>
+        <a target="_blank" rel="noopener noreferrer" className="study-live" href={project.link}>Live project ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href={project.source}>{project.profileLink ? "GitHub profile" : "Source"} ↗</a>
       </div>
       <nav className="study-links study-pagination" aria-label="More case studies">
-        <Link to={"/project/" + prevProject.id} aria-label={`Previous project: ${prevProject.title}`}>← {prevProject.title}</Link>
-        <Link to={"/project/" + nextProject.id} aria-label={`Next project: ${nextProject.title}`}>{nextProject.title} →</Link>
+        <Link target="_blank" rel="noopener noreferrer" to={"/project/" + prevProject.id} aria-label={`Previous project: ${prevProject.title}`}>← {prevProject.title}</Link>
+        <Link target="_blank" rel="noopener noreferrer" to={"/project/" + nextProject.id} aria-label={`Next project: ${nextProject.title}`}>{nextProject.title} →</Link>
       </nav>
     </main><Footer /></>;
 };
