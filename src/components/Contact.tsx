@@ -21,11 +21,11 @@ export default function Contact() {
         </button>
         <div id="connect-options" hidden={!open}>
           {open && <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="connect-options">
-            <a target="_blank" rel="noopener noreferrer" href={"mailto:" + email}><Mail /> Email me</a>
+            <a href={"mailto:" + email}><Mail /> Email me</a>
             <button onClick={copy} title="Copy email address">{feedback === "Email copied" ? <Check /> : <Copy />} Copy email</button>
-            <a target="_blank" rel="noopener noreferrer" href="/resume"><FileText /> Resume</a>
-            <a target="_blank" rel="noopener noreferrer" href="https://github.com/pandeYtushal"><img alt="" src="/github-mark.svg" /> GitHub</a>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/tushal-anand18/"><img alt="" src="/linkedin-mark.svg" /> LinkedIn</a>
+            <a href="/resume"><FileText /> Resume</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://github.com/pandeYtushal"><img alt="" src="/github-mark.svg" /> GitHub ↗</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/tushal-anand18/"><img alt="" src="/linkedin-mark.svg" /> LinkedIn ↗</a>
             <span role="status">{feedback}</span>
           </m.div>}
         </div>

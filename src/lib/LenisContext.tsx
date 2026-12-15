@@ -4,12 +4,19 @@ import { LenisContext } from "../hooks/useLenis";
 export function LenisProvider({ children }: { children: ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
   useEffect(() => {
-    const instance = new Lenis({ lerp: 0.16, wheelMultiplier: 1, syncTouch: false });
-    setLenis(instance);
-    let frame = 0;
-    const raf = (time: number) => { instance.raf(time); frame = requestAnimationFrame(raf); };
-    frame = requestAnimationFrame(raf);
-    return () => { cancelAnimationFrame(frame); instance.destroy(); setLenis(null); };
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let instance: Lenis | null = null;
+    function updateScrolling() {
+      instance?.destroy();
+      instance = preference.matches ? null : new Lenis({ lerp: 0.16, autoRaf: true });
+      setLenis(instance);
+    }
+    updateScrolling();
+    preference.addEventListener("change", updateScrolling);
+    return () => {
+      preference.removeEventListener("change", updateScrolling);
+      instance?.destroy();
+    };
   }, []);
   return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
 }

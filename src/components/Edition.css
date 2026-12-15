@@ -9,7 +9,9 @@ em { font-family:"Instrument Serif",Georgia,serif; font-weight:400; }
 .menu-sheet { position:fixed; inset:0 0 auto auto; margin:0; width:min(100%,34rem); max-width:100%; max-height:100dvh; padding:0; border:0; overflow:auto; background:#191918; color:var(--paper); }
 .menu-sheet::backdrop { background:#0009; }
 .menu-inner { padding:1rem clamp(1.4rem,5vw,4rem) 2rem; }
-.menu-inner>button { display:block; margin-left:auto; }
+.menu-controls { display:flex; align-items:center; justify-content:space-between; }
+.menu-controls button { display:inline-flex; align-items:center; gap:.55rem; min-width:44px; }
+.menu-controls button:last-child { justify-content:center; }
 .menu-inner nav { display:grid; padding:1rem 0; }
 .menu-inner nav a { font:500 clamp(1.6rem,4vw,3rem)/1.4 var(--font-display); letter-spacing:-.05em; }
 .menu-sheet[open] nav a { animation:menu-arrive .3s both; }
@@ -341,8 +343,13 @@ a:hover,summary:hover { text-decoration:underline; text-underline-offset:.24em; 
 [data-theme="light"] .study-overview figure { background:#e5dfd2; }
 @media(min-width:761px) { [data-theme="light"] .portfolio-cover { --paper:#f2efe7; --accent:#eadaab; } }
 [data-theme="light"] :is(.profile-spread,.journal-lead) :is(p,small) { color:inherit; }
-[data-theme="light"] :is(.contact-copy,.command-palette,.scroll-return) { --accent:#eadaab; }
-[data-theme="light"] .command-palette { --text:#f2efe7; --muted:#bbb7af; --line:#ffffff29; color:var(--text); color-scheme:dark; }
+[data-theme="light"] :is(.contact-copy,.scroll-return) { --accent:#eadaab; }
+[data-theme="light"] .command-palette { background:var(--bg); color:var(--text); }
+[data-theme="light"] .command-palette :is(button,small,footer) { color:var(--text); }
+[data-theme="light"] .command-search input::placeholder { color:var(--muted); }
+[data-theme="light"] .command-search input::selection { background:#76530b44; }
+[data-theme="light"] .command-results button:hover { color:white; background:var(--accent); }
+[data-theme="light"] .command-results button:hover small { color:inherit; }
 [data-theme="light"] :is(.study-live,.journal header a,.cv-page > a:not(.cv-back)) { color:var(--accent); }
 [data-theme="light"] .skip-link,[data-theme="light"] ::selection { background:var(--accent); color:#fff; }
 @media(max-width:760px) {

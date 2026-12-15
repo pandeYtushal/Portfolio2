@@ -79,7 +79,7 @@ export const ProjectPage = () => {
         }
   );
 
-  if (!project) return <main className="quiet-section"><h1>Project not found</h1><Link target="_blank" rel="noopener noreferrer" to="/#projects">Back to work</Link></main>;
+  if (!project) return <main className="quiet-section"><h1>Project not found</h1><Link to="/#projects">Back to work</Link></main>;
 
   const imageBase = project.image.replace(/\.webp$/, "");
   const imageWidth = project.id === "pulse" ? 1600 : 1440;
@@ -87,7 +87,7 @@ export const ProjectPage = () => {
   return <><ProjectStructuredData project={project} /><Navbar />
     <main className="quiet-section study" id="main-content" tabIndex={-1}>
       <header className="study-intro">
-        <Link target="_blank" rel="noopener noreferrer" to="/#projects">← Selected work</Link>
+        <Link to="/#projects">← Selected work</Link>
         <h1>{project.title}</h1>
         <p>{project.description}</p>
       </header>
@@ -138,8 +138,8 @@ export const ProjectPage = () => {
         <a target="_blank" rel="noopener noreferrer" href={project.source}>{project.profileLink ? "GitHub profile" : "Source"} ↗</a>
       </div>
       <nav className="study-links study-pagination" aria-label="More case studies">
-        <Link target="_blank" rel="noopener noreferrer" to={"/project/" + prevProject.id} aria-label={`Previous project: ${prevProject.title}`}>← {prevProject.title}</Link>
-        <Link target="_blank" rel="noopener noreferrer" to={"/project/" + nextProject.id} aria-label={`Next project: ${nextProject.title}`}>{nextProject.title} →</Link>
+        <Link to={"/project/" + prevProject.id} aria-label={`Previous project: ${prevProject.title}`}>← {prevProject.title}</Link>
+        <Link to={"/project/" + nextProject.id} aria-label={`Next project: ${nextProject.title}`}>{nextProject.title} →</Link>
       </nav>
     </main><Footer /></>;
 };

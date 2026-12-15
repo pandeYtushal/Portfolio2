@@ -12,8 +12,8 @@ export default function Hero() {
         <div className="cover-caption">
           <p className="cover-intro">I build React and TypeScript web apps and Windows tools like Pulse. I’m open to software engineering roles.</p>
           <nav aria-label="Explore my portfolio" className="cover-links">
-            <a target="_blank" rel="noopener noreferrer" href="#projects">View work</a>
-            <Link target="_blank" rel="noopener noreferrer" to="/resume">View resume</Link>
+            <a href="#projects">View work</a>
+            <Link to="/resume">View resume</Link>
           </nav>
           </div>
         </div>

@@ -20,10 +20,11 @@ function ScrollToRoute() {
     if (location.hash) {
       const el = document.getElementById(location.hash.slice(1));
       if (el) {
-        lenis?.scrollTo(el, { offset: 0 });
+        if (lenis) lenis.scrollTo(el);
+        else el.scrollIntoView();
       }
     } else {
-      lenis?.scrollTo(0, { immediate: true });
+      window.scrollTo(0, 0);
     }
   }, [location.pathname, location.hash, lenis]);
 

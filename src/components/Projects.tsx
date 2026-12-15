@@ -7,7 +7,7 @@ export default function Projects() {
   return (
     <section id="projects" className="selected-work" aria-labelledby="work-title">
       <h2 id="work-title">Selected work</h2>
-      <Link target="_blank" rel="noopener noreferrer" className="work-plate" to={`/project/${featured.id}`}>
+      <Link className="work-plate" to={`/project/${featured.id}`}>
         <div className="plate-copy">
           <small>Windows desktop</small>
           <h3>{featured.title}</h3>
@@ -20,7 +20,7 @@ export default function Projects() {
       </Link>
       <div className="work-directory">
         {projects.map(project => (
-          <Link target="_blank" rel="noopener noreferrer" key={project.id} to={`/project/${project.id}`} className="work-entry">
+          <Link key={project.id} to={`/project/${project.id}`} className="work-entry">
             {project.id === "civic" ? (
               <span className="entry-flow" aria-hidden="true">Submitted → In review → Resolved</span>
             ) : (
@@ -28,7 +28,7 @@ export default function Projects() {
             )}
             <h3>{project.title}</h3>
             <p>{project.description}</p>
-            <span className="entry-arrow" aria-hidden="true">↗</span>
+            <span className="entry-arrow" aria-hidden="true">→</span>
           </Link>
         ))}
       </div>
