@@ -34,8 +34,8 @@ export const PROJECTS_DATA: Project[] = [
     id: "pulse",
     title: "Pulse",
     image: "/Pulse.webp",
-    visualCaption: "Pulse’s Windows download page",
-    imageAlt: "A classical colonnade frames the Windows download button",
+    visualCaption: "Pulse’s Windows landing page",
+    imageAlt: "Pulse landing page reading Your desktop, at a glance, with a Download for Windows button over painted sky and columns",
     description: "A compact Windows strip for playback controls, notifications, and system events.",
     status: "Active",
     timeline: "2026",
@@ -74,8 +74,8 @@ export const PROJECTS_DATA: Project[] = [
     id: "hunter",
     title: "Hunter",
     image: "/hunter.webp",
-    visualCaption: "Hunter’s browser extension landing page",
-    imageAlt: "The Hunter homepage with links to the Chrome Web Store and GitHub",
+    visualCaption: "Hunter’s Chrome extension landing page",
+    imageAlt: "Hunter homepage reading A helping hand in every tab, with a blue floral mark and Get Hunter action",
     description: "A browser extension that turns plain-language instructions into actions on a page.",
     status: "Active Alpha",
     timeline: "Ongoing",
@@ -105,6 +105,47 @@ export const PROJECTS_DATA: Project[] = [
     ],
     link: "https://huntterr.vercel.app/",
     source: "https://github.com/pandeYtushal/Hunter"
+  },
+  {
+    id: "melody",
+    title: "Melody Premium",
+    image: "/music.webp",
+    visualCaption: "Entry screen for the meld music player",
+    imageAlt: "meld music player landing screen reading Find your sound beside a black vinyl record",
+    description: "A web music player that keeps the queue playing while listeners browse.",
+    status: "Live",
+    timeline: "2026",
+    whatIBuilt: [
+      "Integrated JioSaavn API for high-quality audio fetching and recommendations.",
+      "Firebase Auth with Google Login integration.",
+      "Zustand store tracking persistent queues, volumes, and routes."
+    ],
+    problemStatement: "Navigating away from a player page can interrupt a song and lose the current queue.",
+    solution: "I built a streaming player with playlists, lyrics, and a shared queue that stays available across pages.",
+    architectureSteps: ["Zustand Media Store", "HTML5 Audio Engine", "Service Worker Pre-caching", "Saavn API Sync"],
+    engineeringDecisions: "I placed the audio engine above the page routes and used Zustand for playback state. Changing screens keeps the same audio element alive.",
+    futureImprovements: "Introduce real-time collaborative listening sessions using WebRTC data channels for low-latency state synchronization.",
+    metrics: [
+      { label: "Playback", val: "HTML5 audio" },
+      { label: "State Sync", val: "Zustand" },
+      { label: "Queue", val: "Shared across pages" }
+    ],
+    longDescription: "Melody is a premium, high-fidelity music streaming application designed with a dark monochrome aesthetic. Integrated with the JioSaavn API, it provides millions of songs, custom playlist creation, real-time lyric fetching, and intelligent music recommendations. State management is driven by Zustand to handle playback states, tracks queues, and volume controls globally and persistently.",
+    keyPoints: [
+      "Offline audio cache persistence using active browser Service Workers.",
+      "Zustand player orchestration supporting fluid track queue changes.",
+      "Dynamic background gradient mesh adapting to song artwork profile."
+    ],
+    fullTech: ["React 19", "Tailwind CSS", "Zustand", "Firebase Auth", "JioSaavn API", "Axios", "Vite"],
+    challenges: "Changing the player theme caused a visible flash. I prepared the canvas gradients ahead of time so they were ready when the theme changed.",
+    features: [
+      { title: "Audio Sync", desc: "Zustand player hoisting caching state across routes.", iconName: "Layers" },
+      { title: "Realtime Lyrics", desc: "Synchronizes lyrics directly with track play milestones.", iconName: "Terminal" },
+      { title: "Dynamic Themes", desc: "Fades colors to match songs.", iconName: "Globe" }
+    ],
+    link: "https://meldmusic.vercel.app/",
+    source: "https://github.com/pandeYtushal",
+    profileLink: true
   },
   {
     id: "astronomical",
@@ -151,10 +192,11 @@ export const PROJECTS_DATA: Project[] = [
     id: "civic",
     title: "Smart Civic Platform",
     image: "/urban.webp",
-    visualCaption: "How a civic report moves through review",
+    visualCaption: "Shehar Setu resident and administrator sign-in screen",
+    imageAlt: "Shehar Setu civic platform screen reading Your voice matters in our city beside the login form",
     description: "A reporting tool where residents submit photos of civic issues and follow their progress.",
     status: "Live",
-    timeline: "2026",
+    timeline: "2024",
     whatIBuilt: [
       "Realtime ticket logging and status updates using Firebase Auth & Firestore.",
       "Client-side image scaling utilizing HTML5 Canvas context scaling.",
@@ -185,46 +227,5 @@ export const PROJECTS_DATA: Project[] = [
     ],
     link: "https://urbanreport.vercel.app/",
     source: "https://github.com/pandeYtushal/Urban-Utility-Report"
-  },
-  {
-    id: "melody",
-    title: "Melody Premium",
-    image: "/music.webp",
-    visualCaption: "Entry screen for the Melody music player",
-    imageAlt: "The Sound as Space opening screen with Enter and Discover actions",
-    description: "A web music player that keeps the queue playing while listeners browse.",
-    status: "Live",
-    timeline: "2026",
-    whatIBuilt: [
-      "Integrated JioSaavn API for high-quality audio fetching and recommendations.",
-      "Firebase Auth with Google Login integration.",
-      "Zustand store tracking persistent queues, volumes, and routes."
-    ],
-    problemStatement: "Navigating away from a player page can interrupt a song and lose the current queue.",
-    solution: "I built a streaming player with playlists, lyrics, and a shared queue that stays available across pages.",
-    architectureSteps: ["Zustand Media Store", "HTML5 Audio Engine", "Service Worker Pre-caching", "Saavn API Sync"],
-    engineeringDecisions: "I placed the audio engine above the page routes and used Zustand for playback state. Changing screens keeps the same audio element alive.",
-    futureImprovements: "Introduce real-time collaborative listening sessions using WebRTC data channels for low-latency state synchronization.",
-    metrics: [
-      { label: "Playback", val: "HTML5 audio" },
-      { label: "State Sync", val: "Zustand" },
-      { label: "Queue", val: "Shared across pages" }
-    ],
-    longDescription: "Melody is a premium, high-fidelity music streaming application designed with a dark monochrome aesthetic. Integrated with the JioSaavn API, it provides millions of songs, custom playlist creation, real-time lyric fetching, and intelligent music recommendations. State management is driven by Zustand to handle playback states, tracks queues, and volume controls globally and persistently.",
-    keyPoints: [
-      "Offline audio cache persistence using active browser Service Workers.",
-      "Zustand player orchestration supporting fluid track queue changes.",
-      "Dynamic background gradient mesh adapting to song artwork profile."
-    ],
-    fullTech: ["React 19", "Tailwind CSS", "Zustand", "Firebase Auth", "JioSaavn API", "Axios", "Vite"],
-    challenges: "Changing the player theme caused a visible flash. I prepared the canvas gradients ahead of time so they were ready when the theme changed.",
-    features: [
-      { title: "Audio Sync", desc: "Zustand player hoisting caching state across routes.", iconName: "Layers" },
-      { title: "Realtime Lyrics", desc: "Synchronizes lyrics directly with track play milestones.", iconName: "Terminal" },
-      { title: "Dynamic Themes", desc: "Fades colors to match songs.", iconName: "Globe" }
-    ],
-    link: "https://meldmusic.vercel.app/",
-    source: "https://github.com/pandeYtushal",
-    profileLink: true
   }
 ];

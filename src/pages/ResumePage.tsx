@@ -1,13 +1,380 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { AnimatePresence, m } from "motion/react";
+import { BlocksAvatar } from "@winkfold/avatars/blocks";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  FileText,
+  Printer,
+} from "lucide-react";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import { BASE_URL, useSEO } from "../hooks/useSEO";
+import { AUTHOR_AVATAR, AUTHOR_COLORS } from "../lib/avatars";
+import { EASE_OUT, SPRINGS } from "../lib/motion";
 
-const documentUrl = "https://drive.google.com/file/d/1YwOMTkVn22zcwVhdmSBUfm1ufE45nggO";
+const FILE_ID = "1YwOMTkVn22zcwVhdmSBUfm1ufE45nggO";
+const VIEW_URL = `https://drive.google.com/file/d/${FILE_ID}/view`;
+const PREVIEW_URL = `https://drive.google.com/file/d/${FILE_ID}/preview`;
+const DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${FILE_ID}`;
+
+const EXPERIENCE_SUMMARY = [
+  {
+    company: "Freelance",
+    role: "Full-Stack Developer · Self-employed",
+    period: "Aug 2026 — Present",
+    points: [
+      "Built the Private Practice & Patient Care Portal with separate patient and physician workspaces.",
+      "Integrated consultation scheduling and medical record tracking with React and TypeScript.",
+    ],
+  },
+  {
+    company: "Punjab Agro Center",
+    role: "Software Development Intern · Remote",
+    period: "Apr — Sep 2026",
+    points: [
+      "Developed and maintained the company’s official business website with responsive desktop and mobile components.",
+      "Implemented UI improvements, content management updates, testing, debugging, and maintenance.",
+    ],
+  },
+  {
+    company: "Metacrafters",
+    role: "JavaScript & Web3 Intern",
+    period: "Jun — Aug 2024",
+    points: [
+      "Deployed smart contracts and built web interfaces reading and writing on-chain state (Solidity, Web3.js, Ethers.js).",
+    ],
+  },
+];
+
+const SKILL_GROUPS = [
+  { label: "Languages", value: "C, C++, TypeScript, JavaScript, Python, SQL" },
+  { label: "Interfaces", value: "React, Next.js, Tailwind CSS, Motion, Figma" },
+  { label: "Data & Delivery", value: "Node.js, PostgreSQL, Firebase, Git, GitHub, Vercel, AWS" },
+];
+
+const ACHIEVEMENTS = [
+  "Springer Publication — ICICC-2026 Research Paper",
+  "NPTEL Certified — IoT, Cloud & Edge ML",
+  "JSProof Certified — Metacrafters, JavaScript",
+  "Research — Blockchain & ZK Cryptography",
+];
+
+type ResumeTab = "preview" | "summary";
+
 export default function ResumePage() {
-  useSEO({ title: "Curriculum Vitae — Tushal Anand", description: "Tushal Anand’s software engineering experience, education and skills.", canonical: BASE_URL + "/resume", ogType: "profile" });
-  return <><Navbar /><main id="main-content" className="quiet-section cv-page">
-    <Link className="cv-back" to="/">← Back to home</Link>
-    <h1>Resume</h1><a target="_blank" rel="noopener noreferrer" href={documentUrl + "/view"}>Open original document ↗</a>
-    <iframe src={documentUrl + "/preview"} title="Tushal Anand’s resume" allowFullScreen />
-  </main></>;
+  const [tab, setTab] = useState<ResumeTab>("preview");
+  const [copied, setCopied] = useState(false);
+  const [frameLoaded, setFrameLoaded] = useState(false);
+
+  useSEO({
+    title: "Curriculum Vitae — Tushal Anand",
+    description:
+      "Tushal Anand’s software engineering experience, education and skills.",
+    canonical: `${BASE_URL}/resume`,
+    ogType: "profile",
+  });
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(`${BASE_URL}/resume`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* Ignore clipboard denial */
+    }
+  }
+
+  return (
+    <>
+      <div className="print:hidden">
+        <Navbar />
+      </div>
+
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="pt-10 pb-16 sm:pt-14 sm:pb-20"
+      >
+        <div className="page-col space-y-6">
+          {/* Top navigation & actions */}
+          <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+            <Link to="/" className="icon-chip min-h-[34px] px-3 text-xs">
+              <ArrowLeft size={13} aria-hidden="true" />
+              <span>Back to home</span>
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={copyLink}
+                className={`icon-chip min-h-[34px] px-3 text-xs ${
+                  copied ? "icon-chip-copied" : ""
+                }`}
+              >
+                {copied ? (
+                  <Check size={13} aria-hidden="true" />
+                ) : (
+                  <Copy size={13} aria-hidden="true" />
+                )}
+                <span>{copied ? "Copied link" : "Copy link"}</span>
+              </button>
+
+              <a
+                href={DOWNLOAD_URL}
+                className="icon-chip min-h-[34px] px-3 text-xs"
+              >
+                <Download size={13} aria-hidden="true" />
+                <span>Download PDF</span>
+              </a>
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={VIEW_URL}
+                className="icon-chip icon-chip-primary min-h-[34px] px-3 text-xs"
+              >
+                <span>Open in Drive</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Identity header card */}
+          <m.header
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_OUT }}
+            className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end"
+          >
+            <div className="flex items-center gap-4">
+              <div className="shrink-0 rounded-2xl border border-[#dcdcda] bg-[var(--bg-subtle)] p-1 shadow-[0_2px_6px_-2px_rgba(20,20,19,0.08)] print:hidden">
+                <BlocksAvatar
+                  avatar={AUTHOR_AVATAR}
+                  size={48}
+                  shape="auto"
+                  colors={AUTHOR_COLORS}
+                  motion="auto"
+                  embedStyles={false}
+                  interactive
+                />
+              </div>
+
+              <div>
+                <h1 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-3xl">
+                  Tushal Anand
+                </h1>
+                <p className="mt-0.5 text-[13.5px] text-[var(--muted-foreground)]">
+                  Software Engineer · B.E. CSE (2022–2026) · Mohali, India
+                </p>
+              </div>
+            </div>
+
+            {/* Mode switcher: Embedded PDF vs Quick Summary */}
+            <div
+              role="tablist"
+              aria-label="Resume view mode"
+              className="inline-flex w-fit items-center gap-1 rounded-lg border border-[#dcdcda] bg-[var(--bg-subtle)] p-1 print:hidden"
+            >
+              {(
+                [
+                  { id: "preview", label: "PDF Preview" },
+                  { id: "summary", label: "Quick View" },
+                ] as const
+              ).map((item) => {
+                const selected = tab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={selected}
+                    onClick={() => setTab(item.id)}
+                    className={`relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-300 ${
+                      selected
+                        ? "text-[var(--text)]"
+                        : "text-[var(--muted-foreground)] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    {selected && (
+                      <m.span
+                        layoutId="resume-tab-pill"
+                        transition={SPRINGS.ui}
+                        className="absolute inset-0 rounded-md border border-[#d4d4cd] bg-white shadow-[0_1px_4px_rgba(20,20,19,0.08)]"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </m.header>
+
+          {/* Content area */}
+          <AnimatePresence mode="wait" initial={false}>
+            {tab === "preview" ? (
+              <m.div
+                key="preview"
+                role="tabpanel"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.35, ease: EASE_OUT }}
+                className="overflow-hidden rounded-2xl border border-[#d4d4cd] bg-[var(--bg-subtle)] shadow-[0_14px_38px_-24px_rgba(20,20,19,0.18)]"
+              >
+                <div className="flex items-center justify-between border-b border-[var(--border)] bg-white px-4 py-2.5 text-xs text-[var(--muted-foreground)]">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px]">
+                    <FileText size={13} aria-hidden="true" />
+                    <span>Tushal_Anand_Resume.pdf</span>
+                  </span>
+                  <span className="font-mono text-[10.5px] text-[var(--subtle)]">
+                    Google Drive Viewer
+                  </span>
+                </div>
+
+                <div className="relative h-[78svh] min-h-[520px] w-full">
+                  {!frameLoaded && (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 grid place-items-center bg-[var(--bg-subtle)] text-xs text-[var(--subtle)]"
+                    >
+                      Loading resume preview…
+                    </div>
+                  )}
+                  <iframe
+                    src={PREVIEW_URL}
+                    title="Tushal Anand’s resume"
+                    allowFullScreen
+                    onLoad={() => setFrameLoaded(true)}
+                    className="relative z-10 h-full w-full border-0 bg-white"
+                  />
+                </div>
+              </m.div>
+            ) : (
+              <m.div
+                key="summary"
+                role="tabpanel"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.35, ease: EASE_OUT }}
+                className="space-y-7 rounded-2xl border border-[#d4d4cd] bg-white p-6 shadow-[0_14px_38px_-24px_rgba(20,20,19,0.18)] sm:p-8 print:border-0 print:p-0 print:shadow-none"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
+                  <div className="font-mono text-[11.5px] text-[var(--muted-foreground)]">
+                    tushalanand4@gmail.com · github.com/pandeYtushal · tushal.site
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="icon-chip min-h-[30px] px-2.5 text-[11.5px] print:hidden"
+                  >
+                    <Printer size={12} aria-hidden="true" />
+                    <span>Print</span>
+                  </button>
+                </div>
+
+                {/* Experience */}
+                <section className="space-y-4">
+                  <h2 className="section-heading uppercase tracking-wider text-[var(--subtle)]">
+                    Experience
+                  </h2>
+                  <div className="space-y-5">
+                    {EXPERIENCE_SUMMARY.map((role) => (
+                      <div key={role.company} className="space-y-1.5">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <p className="font-display text-[15px] font-semibold text-[var(--text)]">
+                            {role.company}{" "}
+                            <span className="font-sans text-[13px] font-normal text-[var(--muted-foreground)]">
+                              · {role.role}
+                            </span>
+                          </p>
+                          <span className="font-mono text-[11px] text-[var(--subtle)]">
+                            {role.period}
+                          </span>
+                        </div>
+                        <ul className="list-disc space-y-1 pl-4 text-[13.5px] leading-relaxed text-[var(--muted-foreground)]">
+                          {role.points.map((pt) => (
+                            <li key={pt}>{pt}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                {/* Education */}
+                <section className="space-y-2 border-t border-[var(--border)] pt-5">
+                  <h2 className="section-heading uppercase tracking-wider text-[var(--subtle)]">
+                    Education
+                  </h2>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div>
+                      <p className="font-display text-[15px] font-semibold text-[var(--text)]">
+                        B.E. Computer Science &amp; Engineering
+                      </p>
+                      <p className="text-[13px] text-[var(--muted-foreground)]">
+                        Chandigarh University, Mohali · DSA, OS, DBMS, CN
+                      </p>
+                    </div>
+                    <span className="font-mono text-[11px] text-[var(--subtle)]">
+                      2022 — 2026
+                    </span>
+                  </div>
+                </section>
+
+                {/* Skills */}
+                <section className="space-y-2.5 border-t border-[var(--border)] pt-5">
+                  <h2 className="section-heading uppercase tracking-wider text-[var(--subtle)]">
+                    Skills
+                  </h2>
+                  <dl className="grid gap-1.5 text-[13px]">
+                    {SKILL_GROUPS.map((group) => (
+                      <div
+                        key={group.label}
+                        className="grid gap-1 sm:grid-cols-[8.5rem_1fr]"
+                      >
+                        <dt className="font-medium text-[var(--text)]">
+                          {group.label}
+                        </dt>
+                        <dd className="text-[var(--muted-foreground)]">
+                          {group.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+
+                {/* Achievements */}
+                <section className="space-y-2 border-t border-[var(--border)] pt-5">
+                  <h2 className="section-heading uppercase tracking-wider text-[var(--subtle)]">
+                    Publications &amp; Certifications
+                  </h2>
+                  <ul className="grid gap-1 text-[13px] text-[var(--muted-foreground)] sm:grid-cols-2">
+                    {ACHIEVEMENTS.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#141413]/50"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </m.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </main>
+
+      <div className="print:hidden">
+        <Footer />
+      </div>
+    </>
+  );
 }

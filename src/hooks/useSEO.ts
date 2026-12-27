@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 const BASE_URL = "https://tushal.site";
-const DEFAULT_OG_IMAGE = `${BASE_URL}/avtar.webp`;
+const DEFAULT_OG_IMAGE = `${BASE_URL}/og.png`;
 const TWITTER_HANDLE = "@pandeYtushal";
 const SITE_NAME = "Tushal Anand — Portfolio";
 

@@ -27,14 +27,23 @@ Started with Solidity and decentralised Web3 systems in 2023. Moved into full-st
 B.E. Computer Science & Engineering  
 Chandigarh University, Mohali, Punjab  
 2022 – 2026  
-Relevant coursework: DSA, OS, DBMS, CN, AI/ML
+Relevant coursework: DSA, OS, DBMS, CN
 
 ### Experience
 
 Freelance — Self-employed  
-January 2026 – Present  
+August 2026 – Present  
 - Private Practice & Patient Care Portal: Architected a full-stack clinical practice web platform featuring dedicated patient and physician workspaces, secure consultation scheduling, medical record tracking, and responsive care management workflows.  
 - Technologies: React, TypeScript, Tailwind CSS, Portal Architecture, Full-Stack Integration.  
+
+Software Development Intern (Remote) — Punjab Agro Center  
+April 2026 – September 2026  
+- Developed and maintained the company's official business website.  
+- Implemented responsive website components for desktop and mobile devices.  
+- Worked on website functionality, UI improvements, and content management.  
+- Collaborated with business management to understand requirements and implement technical solutions.  
+- Performed website testing, debugging, and maintenance.  
+- Engagement Type: Remote Internship | Performance-based incentives.  
 
 Apprenticeship — Metacrafters  
 June 2024 – August 2024  

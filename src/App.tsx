@@ -4,8 +4,6 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { LenisProvider } from "./lib/LenisContext";
 import { useLenis } from "./hooks/useLenis";
 import BackToTop from "./components/BackToTop";
-import CommandPalette from "./components/CommandPalette";
-
 
 const Home = lazy(() => import("./pages/Home"));
 const ProjectPage = lazy(() => import("./pages/ProjectPage"));
@@ -17,15 +15,34 @@ function ScrollToRoute() {
   const lenis = useLenis();
 
   useEffect(() => {
-    if (location.hash) {
-      const el = document.getElementById(location.hash.slice(1));
-      if (el) {
-        if (lenis) lenis.scrollTo(el);
-        else el.scrollIntoView();
-      }
-    } else {
-      window.scrollTo(0, 0);
+    if (!location.hash) {
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+      return;
     }
+
+    const targetId = location.hash.slice(1);
+    let cancelled = false;
+    let attempts = 0;
+
+    const tryScroll = () => {
+      if (cancelled) return;
+      const el = document.getElementById(targetId);
+      if (el) {
+        if (lenis) lenis.scrollTo(el, { offset: -16 });
+        else el.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      if (attempts < 30) {
+        attempts += 1;
+        requestAnimationFrame(tryScroll);
+      }
+    };
+
+    tryScroll();
+    return () => {
+      cancelled = true;
+    };
   }, [location.pathname, location.hash, lenis]);
 
   return null;
@@ -50,16 +67,12 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation}>
         <LenisProvider>
-          <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a>
+          <div className="site-shell">
             <RouteContent />
-            
             <BackToTop />
-            <CommandPalette />
           </div>
         </LenisProvider>
       </LazyMotion>
     </MotionConfig>
   );
 }
-
-

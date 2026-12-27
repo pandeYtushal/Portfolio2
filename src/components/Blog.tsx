@@ -1,9 +1,13 @@
+import { m } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import { EASE_OUT, VIEWPORT } from "../lib/motion";
+
 interface Article {
   title: string;
   excerpt: string;
+  tag: string;
   date: string;
   readTime: string;
-  tag: string;
   url: string;
 }
 
@@ -11,57 +15,103 @@ const articles: Article[] = [
   {
     title: "From Chatbots to Browser Agents: Building Hunterr",
     excerpt:
-      "How I built a multi-agent AI system that moves past chat — one that understands a high-level goal, reasons through a live webpage, and actually gets the job done with visual coordinates and self-healing routers.",
+      "Multi-agent execution loops using visual coordinates, DOM heuristics, and self-healing routers.",
+    tag: "AI Agents",
     date: "Jul 2026",
-    readTime: "6 min read",
-    tag: "AI & AGENTS",
+    readTime: "6 min",
     url: "https://medium.com/@tushalpandey/from-chatbots-to-browser-agents-building-hunterr-d33d23266d97",
   },
   {
     title: "The Placement Game Has Changed. Most People Haven’t Noticed",
     excerpt:
-      "From skills-based hiring to strategic outplacement, the rules of getting hired — and letting people go — have quietly rewritten themselves. A grounded perspective on what’s actually working in 2026.",
+      "A grounded look at skills-based hiring and what is actually working for engineers in 2026.",
+    tag: "Career",
     date: "May 2026",
-    readTime: "5 min read",
-    tag: "CAREER & SKILLS",
+    readTime: "5 min",
     url: "https://medium.com/@tushalpandey/the-job-placement-game-has-changed-most-people-havent-noticed-e8123e5c715a",
   },
   {
     title: "5 CSS Mistakes Every Beginner Makes (And How to Fix Them)",
     excerpt:
-      "A visual, practical guide to mastering Flexbox properties, layout structure traps, responsive scaling, and avoiding anti-patterns so you never struggle with web layouts again.",
+      "Practical guide to Flexbox alignment, layout traps, responsive scaling, and avoiding anti-patterns.",
+    tag: "CSS",
     date: "Feb 2026",
-    readTime: "4 min read",
-    tag: "FRONTEND & CSS",
+    readTime: "4 min",
     url: "https://medium.com/@tushalpandey/5-css-mistakes-every-beginner-makes-and-how-to-fix-them-0dd1063e7659",
   },
   {
     title: "From Tutorial Hell to Building Real Projects",
     excerpt:
-      "Breaking free from the comfort trap of 10-hour video courses. How to embrace the blank IDE, navigate stack traces, and build true engineering confidence through independent execution.",
+      "Moving past 10-hour video courses by embracing the blank IDE, stack traces, and real execution.",
+    tag: "Mindset",
     date: "Dec 2025",
-    readTime: "5 min read",
-    tag: "ENGINEERING MINDSET",
+    readTime: "5 min",
     url: "https://medium.com/@tushalpandey/from-tutorial-hell-to-building-real-projects-1a29da0da735",
   },
 ];
 
-
 export default function Blog() {
-  const [lead, ...more] = articles;
   return (
-    <section id="blog" className="quiet-section journal" aria-labelledby="writing-title">
-      <header><h2 id="writing-title">Writing</h2><a target="_blank" rel="noopener noreferrer" href="https://medium.com/@tushalpandey">All on Medium ↗</a></header>
-      <a target="_blank" rel="noopener noreferrer" className="journal-lead" href={lead.url}>
-        <img src="/ruins-1536.jpg" srcSet="/ruins-768.jpg 768w, /ruins-1536.jpg 1536w" sizes="(max-width: 760px) 90vw, 50vw" alt="" loading="lazy" />
-        <div><small>{lead.date} · {lead.readTime}</small><h3>{lead.title}</h3><p>{lead.excerpt}</p><span>Read essay ↗</span></div>
-      </a>
-      {more.map(article => (
-        <article className="journal-row" key={article.url}>
-          <small>{article.date}</small><div><h3><a target="_blank" rel="noopener noreferrer" href={article.url}>{article.title} ↗</a></h3>
-          <details><summary>Summary</summary><p>{article.excerpt}</p></details></div><small>{article.readTime}</small>
-        </article>
-      ))}
+    <section id="blog" aria-labelledby="writing-title" className="py-10 sm:py-12">
+      <div className="page-col">
+        <div className="mb-4 flex items-baseline justify-between border-b border-[var(--border)] pb-3">
+          <h2 id="writing-title" className="section-heading">
+            Writing
+          </h2>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://medium.com/@tushalpandey"
+            className="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-1 -mr-2 text-xs text-[var(--muted-foreground)] transition-all duration-150 hover:border-[#dcdcda] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
+          >
+            <span>Medium</span>
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="grid gap-1">
+          {articles.map((article, index) => (
+            <m.a
+              key={article.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              href={article.url}
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.55, delay: index * 0.05, ease: EASE_OUT }}
+              className="group row-lift -mx-3 flex flex-col justify-between gap-2 rounded-lg px-3 py-3 active:scale-[0.996] sm:flex-row sm:items-start sm:gap-4"
+            >
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-display text-[14px] font-medium text-[var(--text)] transition-transform duration-150 group-hover:translate-x-0.5">
+                    {article.title}
+                  </span>
+                  <span className="rounded border border-[var(--border)] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[var(--muted-foreground)]">
+                    {article.tag}
+                  </span>
+                </div>
+                <p className="line-clamp-1 text-[12.5px] text-[var(--muted-foreground)]">
+                  {article.excerpt}
+                </p>
+              </div>
+
+              <span className="flex shrink-0 items-center gap-2 font-mono text-[11px] text-[var(--subtle)] sm:pt-0.5">
+                <span>{article.date}</span>
+                <span aria-hidden="true">·</span>
+                <span>{article.readTime}</span>
+                <span className="inline-grid h-6 w-6 place-items-center rounded-md border border-transparent transition-all duration-150 group-hover:border-[#d4d4cd] group-hover:bg-white group-hover:text-[var(--text)] group-hover:shadow-[0_1px_2px_rgba(20,20,19,0.06)]">
+                  <ArrowUpRight
+                    size={12}
+                    aria-hidden="true"
+                    className="transition-transform duration-150 group-hover:translate-x-px group-hover:-translate-y-px"
+                  />
+                </span>
+              </span>
+            </m.a>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
