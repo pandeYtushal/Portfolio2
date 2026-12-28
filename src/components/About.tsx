@@ -4,6 +4,7 @@ import { BlocksAvatar, BlocksAvatarGroup } from "@winkfold/avatars/blocks";
 import { Award, GraduationCap, RefreshCw } from "lucide-react";
 import { EASE_OUT, VIEWPORT } from "../lib/motion";
 import { AUTHOR_AVATAR, AUTHOR_COLORS, AVATAR_GROUP_ITEMS } from "../lib/avatars";
+import SpotlightCard from "./SpotlightCard";
 
 const ACHIEVEMENTS = [
   { label: "Springer Publication", detail: "ICICC-2026 Research Paper" },
@@ -18,12 +19,12 @@ export default function About() {
   return (
     <section id="about" aria-labelledby="profile-title" className="py-10 sm:py-12">
       <div className="page-col">
-        <h2
-          id="profile-title"
-          className="section-heading mb-5 border-b border-[var(--border)] pb-3"
-        >
-          About
-        </h2>
+        <div className="mb-5 flex items-baseline justify-between border-b border-[var(--border)] pb-3">
+          <h2 id="profile-title" className="section-heading flex items-baseline gap-2.5">
+            <span className="section-index">04</span>
+            <span>About</span>
+          </h2>
+        </div>
 
         <m.div
           initial={{ opacity: 0, y: 10 }}
@@ -43,7 +44,7 @@ export default function About() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             {/* Education */}
-            <div className="rounded-xl border border-[#dcdcda] bg-[var(--bg-subtle)] p-4 shadow-[0_1px_2px_rgba(20,20,19,0.03),inset_0_1px_0_rgba(255,255,255,0.8)]">
+            <SpotlightCard className="rounded-xl border border-[var(--border-chip)] bg-[var(--bg-subtle)] p-4 shadow-[0_1px_2px_rgba(20,20,19,0.03),inset_0_1px_0_rgba(255,255,255,0.8)] transition-colors duration-300 hover:border-[var(--border-hover)] dark:border-white/[0.09] dark:bg-gradient-to-b dark:from-[#151519] dark:to-[#101013] dark:shadow-[0_12px_28px_-18px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.07)] dark:hover:border-white/[0.16]">
               <div className="flex items-center gap-2 text-xs font-medium text-[var(--text)]">
                 <GraduationCap size={14} aria-hidden="true" className="text-[var(--muted-foreground)]" />
                 <span>Education</span>
@@ -57,10 +58,10 @@ export default function About() {
               <p className="mt-2 font-mono text-[11px] text-[var(--subtle)]">
                 2022 — 2026 · DSA, OS, DBMS, CN
               </p>
-            </div>
+            </SpotlightCard>
 
             {/* Achievements & Publications */}
-            <div className="rounded-xl border border-[#dcdcda] bg-[var(--bg-subtle)] p-4 shadow-[0_1px_2px_rgba(20,20,19,0.03),inset_0_1px_0_rgba(255,255,255,0.8)]">
+            <SpotlightCard className="rounded-xl border border-[var(--border-chip)] bg-[var(--bg-subtle)] p-4 shadow-[0_1px_2px_rgba(20,20,19,0.03),inset_0_1px_0_rgba(255,255,255,0.8)] transition-colors duration-300 hover:border-[var(--border-hover)] dark:border-white/[0.09] dark:bg-gradient-to-b dark:from-[#151519] dark:to-[#101013] dark:shadow-[0_12px_28px_-18px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.07)] dark:hover:border-white/[0.16]">
               <div className="flex items-center gap-2 text-xs font-medium text-[var(--text)]">
                 <Award size={14} aria-hidden="true" className="text-[var(--muted-foreground)]" />
                 <span>Publications &amp; Certifications</span>
@@ -78,7 +79,7 @@ export default function About() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </SpotlightCard>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-5">
@@ -88,7 +89,7 @@ export default function About() {
                 onClick={() => setUseAvatar((prev) => !prev)}
                 aria-label="Toggle between portrait and Winkfold avatar"
                 title="Click to toggle photo / avatar"
-                className="group relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#d4d4cd] bg-white shadow-[0_1px_3px_rgba(20,20,19,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#141413] hover:shadow-[0_4px_10px_-3px_rgba(20,20,19,0.2)] active:scale-[0.96]"
+                className="group relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[0_1px_3px_rgba(20,20,19,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--text)] hover:shadow-[0_4px_10px_-3px_rgba(20,20,19,0.2)] active:scale-[0.96]"
               >
                 {useAvatar ? (
                   <BlocksAvatar
@@ -126,15 +127,17 @@ export default function About() {
               <span className="font-mono text-[10.5px] text-[var(--subtle)]">
                 Project characters
               </span>
-              <BlocksAvatarGroup
-                names={AVATAR_GROUP_ITEMS}
-                max={4}
-                size={30}
-                shape="squircle"
-                embedStyles={false}
-                interactive
-                avoidDuplicates
-              />
+              <div className="rounded-xl border border-transparent p-0.5 dark:border-white/[0.08] dark:bg-white/[0.02]">
+                <BlocksAvatarGroup
+                  names={AVATAR_GROUP_ITEMS}
+                  max={4}
+                  size={30}
+                  shape="squircle"
+                  embedStyles={false}
+                  interactive
+                  avoidDuplicates
+                />
+              </div>
             </div>
           </div>
         </m.div>

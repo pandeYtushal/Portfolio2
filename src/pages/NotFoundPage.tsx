@@ -3,6 +3,7 @@ import { BlocksAvatar } from "@winkfold/avatars/blocks";
 import { ArrowLeft } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ThemeToggle from "../components/ThemeToggle";
 import { useSEO, BASE_URL } from "../hooks/useSEO";
 import { NOT_FOUND_AVATAR } from "../lib/avatars";
 
@@ -46,10 +47,13 @@ export default function NotFoundPage() {
           </p>
         </div>
 
-        <Link to="/" className="icon-chip icon-chip-primary">
-          <ArrowLeft size={14} aria-hidden="true" />
-          <span>Back to home</span>
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link to="/" className="icon-chip icon-chip-primary">
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to home</span>
+          </Link>
+          <ThemeToggle />
+        </div>
       </main>
       <Footer />
     </>

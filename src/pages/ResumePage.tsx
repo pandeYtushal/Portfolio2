@@ -13,9 +13,11 @@ import {
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ThemeToggle from "../components/ThemeToggle";
 import { BASE_URL, useSEO } from "../hooks/useSEO";
 import { AUTHOR_AVATAR, AUTHOR_COLORS } from "../lib/avatars";
 import { EASE_OUT, SPRINGS } from "../lib/motion";
+import { useToast } from "../hooks/useToast";
 
 const FILE_ID = "1YwOMTkVn22zcwVhdmSBUfm1ufE45nggO";
 const VIEW_URL = `https://drive.google.com/file/d/${FILE_ID}/view`;
@@ -69,6 +71,7 @@ type ResumeTab = "preview" | "summary";
 export default function ResumePage() {
   const [tab, setTab] = useState<ResumeTab>("preview");
   const [copied, setCopied] = useState(false);
+  const { showToast } = useToast();
   const [frameLoaded, setFrameLoaded] = useState(false);
 
   useSEO({
@@ -83,6 +86,7 @@ export default function ResumePage() {
     try {
       await navigator.clipboard.writeText(`${BASE_URL}/resume`);
       setCopied(true);
+      showToast("Copied resume link");
       setTimeout(() => setCopied(false), 1800);
     } catch {
       /* Ignore clipboard denial */
@@ -141,6 +145,8 @@ export default function ResumePage() {
                 <span>Open in Drive</span>
                 <ArrowUpRight size={13} aria-hidden="true" />
               </a>
+
+              <ThemeToggle className="h-[34px] w-[34px]" />
             </div>
           </div>
 
@@ -152,7 +158,7 @@ export default function ResumePage() {
             className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end"
           >
             <div className="flex items-center gap-4">
-              <div className="shrink-0 rounded-2xl border border-[#dcdcda] bg-[var(--bg-subtle)] p-1 shadow-[0_2px_6px_-2px_rgba(20,20,19,0.08)] print:hidden">
+              <div className="shrink-0 rounded-2xl border border-[var(--border-chip)] bg-[var(--bg-subtle)] p-1 shadow-[0_2px_6px_-2px_rgba(20,20,19,0.08)] dark:shadow-[0_2px_6px_-2px_rgba(0,0,0,0.45)] print:hidden">
                 <BlocksAvatar
                   avatar={AUTHOR_AVATAR}
                   size={48}
@@ -178,7 +184,7 @@ export default function ResumePage() {
             <div
               role="tablist"
               aria-label="Resume view mode"
-              className="inline-flex w-fit items-center gap-1 rounded-lg border border-[#dcdcda] bg-[var(--bg-subtle)] p-1 print:hidden"
+              className="inline-flex w-fit items-center gap-1 rounded-lg border border-[var(--border-chip)] bg-[var(--bg-subtle)] p-1 print:hidden"
             >
               {(
                 [
@@ -204,7 +210,7 @@ export default function ResumePage() {
                       <m.span
                         layoutId="resume-tab-pill"
                         transition={SPRINGS.ui}
-                        className="absolute inset-0 rounded-md border border-[#d4d4cd] bg-white shadow-[0_1px_4px_rgba(20,20,19,0.08)]"
+                        className="absolute inset-0 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[0_1px_4px_rgba(20,20,19,0.08)] dark:border-white/[0.12] dark:bg-white/[0.08] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
                       />
                     )}
                     <span className="relative z-10">{item.label}</span>
@@ -224,9 +230,9 @@ export default function ResumePage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.35, ease: EASE_OUT }}
-                className="overflow-hidden rounded-2xl border border-[#d4d4cd] bg-[var(--bg-subtle)] shadow-[0_14px_38px_-24px_rgba(20,20,19,0.18)]"
+                className="overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] shadow-[0_14px_38px_-24px_rgba(20,20,19,0.18)] dark:shadow-[0_14px_38px_-24px_rgba(0,0,0,0.75)]"
               >
-                <div className="flex items-center justify-between border-b border-[var(--border)] bg-white px-4 py-2.5 text-xs text-[var(--muted-foreground)]">
+                <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs text-[var(--muted-foreground)]">
                   <span className="inline-flex items-center gap-2 font-mono text-[11px]">
                     <FileText size={13} aria-hidden="true" />
                     <span>Tushal_Anand_Resume.pdf</span>
@@ -262,7 +268,7 @@ export default function ResumePage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.35, ease: EASE_OUT }}
-                className="space-y-7 rounded-2xl border border-[#d4d4cd] bg-white p-6 shadow-[0_14px_38px_-24px_rgba(20,20,19,0.18)] sm:p-8 print:border-0 print:p-0 print:shadow-none"
+                className="space-y-7 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-[0_14px_38px_-24px_rgba(20,20,19,0.18)] dark:shadow-[0_14px_38px_-24px_rgba(0,0,0,0.75)] sm:p-8 print:border-0 print:bg-white print:p-0 print:shadow-none"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
                   <div className="font-mono text-[11.5px] text-[var(--muted-foreground)]">
@@ -359,7 +365,7 @@ export default function ResumePage() {
                       <li key={item} className="flex items-start gap-2">
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#141413]/50"
+                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text)]/50"
                         />
                         <span>{item}</span>
                       </li>

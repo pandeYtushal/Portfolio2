@@ -7,6 +7,7 @@ import { PROJECTS_DATA, type Project } from "../data/projects";
 import { EASE_OUT, VIEWPORT } from "../lib/motion";
 import { PROJECT_AVATARS } from "../lib/avatars";
 import { useLenis } from "../hooks/useLenis";
+import SpotlightCard from "./SpotlightCard";
 
 function ProjectRow({ project, index }: { project: Project; index: number }) {
   return (
@@ -20,7 +21,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       <Link
         to={`/project/${project.id}`}
         aria-label={`Read ${project.title} case study`}
-        className="w-full shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-white shadow-[0_1px_2px_rgba(20,20,19,0.04)] transition-all duration-200 group-hover:border-[#c8c8c0] sm:w-44"
+        className="w-full shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[0_1px_2px_rgba(20,20,19,0.04)] transition-all duration-200 group-hover:border-[var(--border-hover)] dark:border-white/[0.1] dark:shadow-[0_8px_20px_-12px_rgba(0,0,0,0.85)] sm:w-44"
       >
         <img
           src={project.image}
@@ -28,29 +29,33 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             ".webp",
             "-640.webp"
           )} 640w, ${project.image.replace(".webp", "-1200.webp")} 1200w`}
+          width={640}
+          height={360}
           sizes="(max-width: 640px) 92vw, 176px"
           alt={project.imageAlt ?? project.title}
           loading="lazy"
-          className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
+          className="aspect-[16/10] w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045] dark:brightness-[0.9] dark:contrast-[1.03] dark:group-hover:brightness-100"
         />
       </Link>
 
       <div className="min-w-0 flex-1 space-y-1.5">
         <div className="flex items-center justify-between gap-2.5">
           <div className="flex min-w-0 items-center gap-2">
-            <BlocksAvatar
-              avatar={PROJECT_AVATARS[project.id]?.id ?? "blocks/mischievous-plot"}
-              size={24}
-              shape="auto"
-              colors={PROJECT_AVATARS[project.id]?.colors ?? ["#FA167F"]}
-              motion="hover"
-              embedStyles={false}
-              className="shrink-0"
-            />
+            <span className="inline-flex shrink-0 overflow-hidden rounded-[6px] ring-1 ring-black/5 dark:ring-white/20">
+              <BlocksAvatar
+                avatar={PROJECT_AVATARS[project.id]?.id ?? "blocks/mischievous-plot"}
+                size={24}
+                shape="auto"
+                colors={PROJECT_AVATARS[project.id]?.colors ?? ["#FA167F"]}
+                motion="hover"
+                embedStyles={false}
+                className="shrink-0"
+              />
+            </span>
             <h3 className="truncate font-display text-[15px] font-semibold tracking-tight text-[var(--text)] transition-transform duration-200 group-hover:translate-x-0.5">
               <Link
                 to={`/project/${project.id}`}
-                className="hover:underline decoration-[#b9b9b2] underline-offset-4"
+                className="hover:underline decoration-[var(--border-hover)] underline-offset-4"
               >
                 {project.title}
               </Link>
@@ -63,7 +68,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           <Link
             to={`/project/${project.id}`}
             aria-label={`${project.title} case study`}
-            className="inline-grid h-7 w-7 shrink-0 place-items-center rounded-md border border-transparent text-[var(--subtle)] transition-all duration-200 group-hover:border-[#141413] group-hover:bg-[#141413] group-hover:text-white group-hover:shadow-[0_2px_6px_-2px_rgba(20,20,19,0.28)]"
+            className="inline-grid h-7 w-7 shrink-0 place-items-center rounded-md border border-transparent text-[var(--subtle)] transition-all duration-200 group-hover:border-[#141413] group-hover:bg-[#141413] group-hover:text-white group-hover:shadow-[0_2px_6px_-2px_rgba(20,20,19,0.28)] dark:group-hover:border-[#f2f2ee] dark:group-hover:bg-[#f2f2ee] dark:group-hover:text-[#141413]"
           >
             <ArrowUpRight
               size={14}
@@ -86,7 +91,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
               target="_blank"
               rel="noopener noreferrer"
               href={project.link}
-              className="icon-chip min-h-[36px] w-full px-2.5 font-mono text-[11px] sm:min-h-0 sm:w-auto sm:rounded-md sm:border-[var(--border)] sm:bg-none sm:bg-white sm:px-2 sm:py-0.5 sm:text-[10.5px] sm:text-[var(--muted-foreground)] sm:shadow-none"
+              className="icon-chip min-h-[36px] w-full px-2.5 font-mono text-[11px] sm:min-h-0 sm:w-auto sm:rounded-md sm:border-[var(--border)] sm:bg-none sm:bg-[var(--bg-elevated)] sm:px-2 sm:py-0.5 sm:text-[10.5px] sm:text-[var(--muted-foreground)] sm:shadow-none sm:dark:border-white/[0.09] sm:dark:bg-white/[0.035] sm:dark:hover:border-white/[0.2] sm:dark:hover:bg-white/[0.08] sm:dark:hover:text-[var(--text)]"
             >
               <ExternalLink size={11} aria-hidden="true" />
               <span>Live</span>
@@ -95,7 +100,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
               target="_blank"
               rel="noopener noreferrer"
               href={project.source}
-              className="icon-chip min-h-[36px] w-full px-2.5 font-mono text-[11px] sm:min-h-0 sm:w-auto sm:rounded-md sm:border-[var(--border)] sm:bg-none sm:bg-white sm:px-2 sm:py-0.5 sm:text-[10.5px] sm:text-[var(--muted-foreground)] sm:shadow-none"
+              className="icon-chip min-h-[36px] w-full px-2.5 font-mono text-[11px] sm:min-h-0 sm:w-auto sm:rounded-md sm:border-[var(--border)] sm:bg-none sm:bg-[var(--bg-elevated)] sm:px-2 sm:py-0.5 sm:text-[10.5px] sm:text-[var(--muted-foreground)] sm:shadow-none sm:dark:border-white/[0.09] sm:dark:bg-white/[0.035] sm:dark:hover:border-white/[0.2] sm:dark:hover:bg-white/[0.08] sm:dark:hover:text-[var(--text)]"
             >
               <Code2 size={11} aria-hidden="true" />
               <span>{project.profileLink ? "GitHub" : "Source"}</span>
@@ -145,8 +150,9 @@ export default function Projects() {
     >
       <div className="page-col">
         <div className="mb-5 flex items-baseline justify-between border-b border-[var(--border)] pb-3">
-          <h2 id="work-title" className="section-heading">
-            Selected work
+          <h2 id="work-title" className="section-heading flex items-baseline gap-2.5">
+            <span className="section-index">01</span>
+            <span>Selected work</span>
           </h2>
           <span className="font-mono text-[11px] text-[var(--subtle)]">
             {PROJECTS_DATA.length} projects
@@ -159,35 +165,40 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT}
           transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="group mb-5 overflow-hidden rounded-2xl border border-[#dcdcda] bg-[var(--bg-subtle)] p-3.5 shadow-[0_6px_20px_-14px_rgba(20,20,19,0.16),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#b9b9b2] [@media(hover:hover)]:hover:shadow-[0_16px_36px_-18px_rgba(20,20,19,0.22)]"
+          className="mb-5"
         >
+          <SpotlightCard className="group overflow-hidden rounded-2xl border border-[var(--border-chip)] bg-[var(--bg-subtle)] p-3.5 shadow-[0_10px_30px_-18px_rgba(20,20,19,0.2),inset_0_1px_0_rgba(255,255,255,0.92)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/[0.11] dark:bg-gradient-to-b dark:from-[#16161b] dark:to-[#101013] dark:shadow-[0_26px_60px_-28px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.09)] sm:p-5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[var(--border-hover)] [@media(hover:hover)]:hover:shadow-[0_18px_40px_-20px_rgba(20,20,19,0.26)] dark:[@media(hover:hover)]:hover:border-white/[0.2] dark:[@media(hover:hover)]:hover:shadow-[0_28px_64px_-24px_rgba(0,0,0,1),inset_0_1px_0_rgba(255,255,255,0.13)]">
           <div className="grid gap-5 sm:grid-cols-12 sm:items-center">
             <Link
               to={`/project/${featured.id}`}
-              className="block overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-[0_1px_3px_rgba(20,20,19,0.06)] sm:col-span-6"
+              className="block overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-[0_1px_3px_rgba(20,20,19,0.06)] dark:border-white/[0.12] dark:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.9)] sm:col-span-6"
             >
               <img
                 src={featured.image}
                 srcSet="/Pulse-640.webp 640w, /Pulse-1200.webp 1200w"
+                width={640}
+                height={360}
                 sizes="(max-width: 640px) 92vw, 350px"
                 alt={featured.imageAlt ?? "Pulse for Windows"}
                 loading="lazy"
-                className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+                className="aspect-[16/10] w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035] dark:brightness-[0.9] dark:contrast-[1.03] dark:group-hover:brightness-100"
               />
             </Link>
 
             <div className="flex flex-col justify-between gap-3 sm:col-span-6">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <BlocksAvatar
-                    avatar={PROJECT_AVATARS[featured.id]?.id ?? "blocks/bright-eyed"}
-                    size={26}
-                    shape="auto"
-                    colors={PROJECT_AVATARS[featured.id]?.colors ?? ["#18181B"]}
-                    motion="hover"
-                    embedStyles={false}
-                  />
-                  <span className="rounded-full border border-[#d4d4cd] bg-white px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--text)]">
+                  <span className="inline-flex overflow-hidden rounded-[6px] ring-1 ring-black/5 dark:ring-white/25">
+                    <BlocksAvatar
+                      avatar={PROJECT_AVATARS[featured.id]?.id ?? "blocks/bright-eyed"}
+                      size={26}
+                      shape="auto"
+                      colors={PROJECT_AVATARS[featured.id]?.colors ?? ["#18181B"]}
+                      motion="hover"
+                      embedStyles={false}
+                    />
+                  </span>
+                  <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--text)] dark:border-white/[0.12] dark:bg-white/[0.06]">
                     Featured
                   </span>
                   <span className="font-mono text-[11px] text-[var(--subtle)]">
@@ -198,7 +209,7 @@ export default function Projects() {
                 <h3 className="font-display text-xl font-semibold tracking-tight text-[var(--text)]">
                   <Link
                     to={`/project/${featured.id}`}
-                    className="hover:underline decoration-[#b9b9b2] underline-offset-4"
+                    className="hover:underline decoration-[var(--border-hover)] underline-offset-4"
                   >
                     {featured.title}
                   </Link>
@@ -242,6 +253,7 @@ export default function Projects() {
               </div>
             </div>
           </div>
+          </SpotlightCard>
         </m.article>
 
         {/* Remaining projects list */}

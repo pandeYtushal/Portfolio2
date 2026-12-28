@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { EASE_OUT, VIEWPORT } from "../lib/motion";
 import { AUTHOR_AVATAR, AUTHOR_COLORS } from "../lib/avatars";
+import { useToast } from "../hooks/useToast";
+import SpotlightCard from "./SpotlightCard";
 
 const EMAIL = "tushalanand4@gmail.com";
 
@@ -43,6 +45,7 @@ function useIndiaTime() {
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const { showToast } = useToast();
   const istTime = useIndiaTime();
   const cardRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -62,6 +65,7 @@ export default function Contact() {
     try {
       await navigator.clipboard.writeText(EMAIL);
       setCopied(true);
+      showToast(`Copied ${EMAIL}`);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       /* Ignore clipboard denial */
@@ -75,8 +79,11 @@ export default function Contact() {
       className="pt-10 pb-14 sm:pt-14 sm:pb-18"
     >
       <div className="page-col">
-        <div className="mb-5 flex items-baseline justify-between">
-          <h2 className="section-heading">Contact</h2>
+        <div className="mb-5 flex items-baseline justify-between border-b border-[var(--border)] pb-3">
+          <h2 className="section-heading flex items-baseline gap-2.5">
+            <span className="section-index">06</span>
+            <span>Contact</span>
+          </h2>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--subtle)]">
             <Clock size={12} aria-hidden="true" />
             <span>IST · {istTime}</span>
@@ -89,8 +96,8 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT}
           transition={{ duration: 0.4, ease: EASE_OUT }}
-          className="relative overflow-hidden rounded-2xl border border-[#d4d4cd] bg-white shadow-[0_18px_48px_-24px_rgba(20,20,19,0.2),0_2px_6px_-2px_rgba(20,20,19,0.06)] transition-shadow duration-300 hover:shadow-[0_24px_56px_-24px_rgba(20,20,19,0.26),0_4px_10px_-4px_rgba(20,20,19,0.08)]"
         >
+          <SpotlightCard className="relative overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[0_18px_48px_-24px_rgba(20,20,19,0.2),0_2px_6px_-2px_rgba(20,20,19,0.06)] transition-shadow duration-300 hover:shadow-[0_24px_56px_-24px_rgba(20,20,19,0.26),0_4px_10px_-4px_rgba(20,20,19,0.08)] dark:border-white/[0.11] dark:bg-[#111114] dark:shadow-[0_30px_70px_-28px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.06)] dark:hover:shadow-[0_34px_78px_-26px_rgba(0,0,0,1),inset_0_1px_0_rgba(255,255,255,0.1)]">
           {/* Top scenic aqueduct window */}
           <div className="relative h-48 overflow-hidden bg-[#1b1b18] sm:h-60">
             <m.div
@@ -108,14 +115,8 @@ export default function Contact() {
             </m.div>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-black/15" />
 
-            {/* Top-left frosted status badge */}
-            <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/88 px-3 py-1 text-[11px] font-medium text-[#141413] shadow-[0_2px_10px_rgba(0,0,0,0.12)] backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.2)]" />
-              <span>Available for roles</span>
-            </div>
-
             {/* Top-right Winkfold stamp postmark */}
-            <div className="absolute top-3.5 right-3.5 flex items-center gap-2 rounded-xl border border-dashed border-[#d4d4cd] bg-white/92 p-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.14)] backdrop-blur-md transition-transform duration-200 hover:-rotate-2 hover:scale-105">
+            <div className="absolute top-3.5 right-3.5 flex items-center gap-2 rounded-xl border border-dashed border-[#d4d4cd] bg-white/92 p-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.14)] backdrop-blur-md transition-transform duration-200 hover:-rotate-2 hover:scale-105 dark:border-white/25 dark:bg-[#09090b]/80 dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)]">
               <BlocksAvatar
                 avatar={AUTHOR_AVATAR}
                 size={42}
@@ -125,8 +126,8 @@ export default function Contact() {
                 embedStyles={false}
                 interactive
               />
-              <div className="hidden pr-1.5 font-mono text-[9px] leading-tight tracking-wider text-[#52524c] sm:block">
-                <p className="font-semibold text-[#141413]">IN · 2026</p>
+              <div className="hidden pr-1.5 font-mono text-[9px] leading-tight tracking-wider text-[#52524c] dark:text-[#a1a1aa] sm:block">
+                <p className="font-semibold text-[#141413] dark:text-[#f4f4f5]">IN · 2026</p>
                 <p>POST</p>
               </div>
             </div>
@@ -138,21 +139,28 @@ export default function Contact() {
           </div>
 
           {/* Perforated ticket tear divider with semicircle notches */}
-          <div className="relative flex items-center bg-white">
+          <div className="relative flex items-center bg-[var(--bg-elevated)] dark:bg-[#111114]">
             <span
               aria-hidden="true"
-              className="absolute -left-2.5 h-5 w-5 rounded-full border border-[#d4d4cd] bg-[var(--bg)]"
+              className="absolute -left-2.5 h-5 w-5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] dark:border-white/[0.14]"
             />
-            <div className="w-full border-t border-dashed border-[#d4d4cd]" />
+            <div className="w-full border-t border-dashed border-[var(--border-strong)] dark:border-white/[0.14]" />
             <span
               aria-hidden="true"
-              className="absolute -right-2.5 h-5 w-5 rounded-full border border-[#d4d4cd] bg-[var(--bg)]"
+              className="absolute -right-2.5 h-5 w-5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] dark:border-white/[0.14]"
             />
           </div>
 
           {/* Bottom correspondence panel */}
           <div className="p-5 sm:p-8">
             <div className="space-y-2">
+              <p className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--subtle)]">
+                <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                </span>
+                <span>Available for work</span>
+              </p>
               <h3
                 id="contact-title"
                 className="font-display text-[1.7rem] font-semibold leading-[1.14] tracking-[-0.035em] text-[var(--text)] sm:text-[2.05rem]"
@@ -168,7 +176,7 @@ export default function Contact() {
 
             {/* Email copy capsule */}
             <div className="mt-6">
-              <div className="flex h-11 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-[#dcdcda] bg-[var(--bg-subtle)] p-1 pl-3.5 shadow-[inset_0_1px_2px_rgba(20,20,19,0.03)] sm:max-w-md">
+              <div className="flex h-11 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-[var(--border-chip)] bg-[var(--bg-subtle)] p-1 pl-3.5 shadow-[inset_0_1px_2px_rgba(20,20,19,0.03)] dark:border-white/[0.1] dark:bg-white/[0.03] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)] sm:max-w-md">
                 <a
                   href={`mailto:${EMAIL}`}
                   className="min-w-0 flex-1 truncate font-mono text-[12.5px] text-[var(--text)] hover:underline underline-offset-4"
@@ -232,6 +240,7 @@ export default function Contact() {
           <span role="status" className="sr-only">
             {copied ? "Email copied to clipboard" : ""}
           </span>
+          </SpotlightCard>
         </m.div>
       </div>
     </section>

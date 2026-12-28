@@ -6,7 +6,7 @@ import About from "../components/About";
 import Contact from "../components/Contact";
 import { useSEO, BASE_URL } from "../hooks/useSEO";
 import { personSchema, websiteSchema } from "../lib/jsonld";
-import StackMarquee from "../components/StackMarquee";
+import Skills from "../components/Skills";
 import Experience from "../components/Experience";
 import Projects from "../components/Projects";
 import Blog from "../components/Blog";
@@ -54,7 +54,7 @@ export default function Home() {
         <Hero />
         <Projects />
         <Experience />
-        <StackMarquee />
+        <Skills />
         <About />
         <Blog />
         <Contact />

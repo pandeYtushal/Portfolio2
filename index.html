@@ -38,6 +38,20 @@
   <meta name="twitter:site" content="@pandeYtushal" />
 
   <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var isDark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (isDark) {
+          document.documentElement.classList.add("dark");
+          document.documentElement.style.colorScheme = "dark";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", "#09090b");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="100x100" href="/favicon.png" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="/tab-icon.svg" />

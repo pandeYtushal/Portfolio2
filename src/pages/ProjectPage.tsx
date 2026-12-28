@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Code2 } from "lucide-
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ThemeToggle from "../components/ThemeToggle";
 import { PROJECTS_DATA, Project } from "../data/projects";
 import { useSEO, BASE_URL } from "../hooks/useSEO";
 import { softwareApplicationSchema, breadcrumbSchema } from "../lib/jsonld";
@@ -125,25 +126,30 @@ export const ProjectPage = () => {
             transition={{ duration: 0.3, ease: EASE_OUT }}
             className="space-y-4"
           >
-            <Link
-              to="/#projects"
-              className="icon-chip min-h-[30px] px-2.5 text-xs"
-            >
-              <ArrowLeft size={12} aria-hidden="true" />
-              <span>Back to work</span>
-            </Link>
+            <div className="flex items-center justify-between gap-3">
+              <Link
+                to="/#projects"
+                className="icon-chip min-h-[30px] px-2.5 text-xs"
+              >
+                <ArrowLeft size={12} aria-hidden="true" />
+                <span>Back to work</span>
+              </Link>
+              <ThemeToggle className="h-8 w-8" />
+            </div>
 
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
-                <BlocksAvatar
-                  avatar={PROJECT_AVATARS[project.id]?.id ?? "blocks/mischievous-plot"}
-                  size={40}
-                  shape="auto"
-                  colors={PROJECT_AVATARS[project.id]?.colors ?? ["#FA167F"]}
-                  motion="auto"
-                  embedStyles={false}
-                  interactive
-                />
+                <span className="inline-flex overflow-hidden rounded-[8px] ring-1 ring-black/5 dark:ring-white/20">
+                  <BlocksAvatar
+                    avatar={PROJECT_AVATARS[project.id]?.id ?? "blocks/mischievous-plot"}
+                    size={40}
+                    shape="auto"
+                    colors={PROJECT_AVATARS[project.id]?.colors ?? ["#FA167F"]}
+                    motion="auto"
+                    embedStyles={false}
+                    interactive
+                  />
+                </span>
                 <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
                   {project.title}
                 </h1>
@@ -290,7 +296,7 @@ export const ProjectPage = () => {
               {project.fullTech.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md border border-[var(--border)] bg-white px-2 py-0.5 font-mono text-[11px] text-[var(--muted-foreground)]"
+                  className="rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted-foreground)]"
                 >
                   {tech}
                 </span>

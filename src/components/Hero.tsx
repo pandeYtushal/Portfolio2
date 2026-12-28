@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { m } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { BlocksAvatar } from "@winkfold/avatars/blocks";
 import {
   Check,
@@ -13,16 +13,72 @@ import {
 } from "lucide-react";
 import { EASE_OUT } from "../lib/motion";
 import { AUTHOR_AVATAR, AUTHOR_COLORS } from "../lib/avatars";
+import { useToast } from "../hooks/useToast";
+import ThemeToggle from "./ThemeToggle";
 
 const EMAIL = "tushalanand4@gmail.com";
 
+function ProjectPreviewLink({
+  to,
+  label,
+  image,
+  alt,
+  tilt,
+}: {
+  to: string;
+  label: string;
+  image: string;
+  alt: string;
+  tilt: number;
+}) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <span className="relative inline-block">
+      <Link
+        to={to}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        className="rounded px-0.5 -mx-0.5 font-medium text-[var(--text)] underline decoration-[#cfcfc8] underline-offset-4 transition-all duration-200 hover:bg-[var(--bg-subtle)] hover:decoration-[#141413] dark:decoration-white/25 dark:hover:bg-white/[0.06] dark:hover:decoration-white/85"
+      >
+        {label}
+      </Link>
+
+      <AnimatePresence>
+        {hovered && (
+          <m.span
+            aria-hidden="true"
+            initial={{ opacity: 0, y: 6, scale: 0.94, rotate: 0 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotate: tilt }}
+            exit={{ opacity: 0, y: 4, scale: 0.96, rotate: 0 }}
+            transition={{ duration: 0.24, ease: EASE_OUT }}
+            className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2.5 hidden w-44 -translate-x-1/2 overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-1 shadow-[0_14px_32px_-10px_rgba(20,20,19,0.28)] dark:shadow-[0_14px_32px_-10px_rgba(0,0,0,0.7)] [@media(hover:hover)]:block"
+          >
+            <img
+              src={image}
+              width={640}
+              height={360}
+              alt={alt}
+              className="aspect-[16/9] w-full rounded-[5px] object-cover"
+            />
+          </m.span>
+        )}
+      </AnimatePresence>
+    </span>
+  );
+}
+
 export default function Hero() {
   const [copied, setCopied] = useState(false);
+  const { showToast } = useToast();
 
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(EMAIL);
       setCopied(true);
+      showToast(`Copied ${EMAIL}`);
       setTimeout(() => setCopied(false), 1800);
     } catch {
       /* Ignore clipboard denial */
@@ -37,70 +93,75 @@ export default function Hero() {
     >
       <div className="page-col">
         <m.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: EASE_OUT }}
-          className="space-y-5 sm:space-y-6"
+          transition={{ duration: 0.5, ease: EASE_OUT }}
+          className="space-y-6 sm:space-y-7"
         >
-          <div className="flex items-center gap-3.5 sm:gap-5">
-            <div className="shrink-0 rounded-2xl border border-[#dcdcda] bg-[var(--bg-subtle)] p-1.5 shadow-[0_2px_6px_-2px_rgba(20,20,19,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#b9b9b2] hover:shadow-[0_8px_20px_-8px_rgba(20,20,19,0.16)]">
-              <BlocksAvatar
-                avatar={AUTHOR_AVATAR}
-                size={60}
-                shape="auto"
-                colors={AUTHOR_COLORS}
-                motion="auto"
-                embedStyles={false}
-                interactive
-                className="sm:h-[68px] sm:w-[68px]"
-              />
+          <div className="flex items-start justify-between gap-2.5 sm:gap-4">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-5">
+              <div className="group relative shrink-0">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-2 rounded-3xl bg-[#FA167F]/20 opacity-45 blur-xl transition-opacity duration-500 group-hover:opacity-80 dark:bg-[#FA167F]/30 dark:opacity-35 dark:group-hover:opacity-70"
+                />
+                <div className="relative rounded-2xl border border-[var(--border-chip)] bg-[var(--bg-elevated)] p-1 shadow-[0_6px_20px_-10px_rgba(20,20,19,0.22),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:border-[var(--border-hover)] group-hover:shadow-[0_12px_28px_-12px_rgba(250,22,127,0.32)] sm:p-1.5 dark:border-white/[0.14] dark:bg-gradient-to-b dark:from-white/[0.09] dark:to-white/[0.02] dark:shadow-[0_12px_30px_-14px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.16)]">
+                  <BlocksAvatar
+                    avatar={AUTHOR_AVATAR}
+                    size={54}
+                    shape="auto"
+                    colors={AUTHOR_COLORS}
+                    motion="auto"
+                    embedStyles={false}
+                    interactive
+                    className="sm:h-[72px] sm:w-[72px]"
+                  />
+                </div>
+              </div>
+
+              <div className="min-w-0 space-y-1">
+                <h1
+                  id="cover-name"
+                  className="font-display text-[1.52rem] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text)] min-[400px]:text-[1.72rem] sm:text-[2.9rem] sm:leading-[1.03] sm:tracking-[-0.045em]"
+                >
+                  Tushal Anand
+                </h1>
+                <p className="flex flex-col gap-0.5 text-[12.5px] text-[var(--muted-foreground)] sm:flex-row sm:items-center sm:gap-2 sm:text-[14px]">
+                  <span>Software Engineer</span>
+                  <span aria-hidden="true" className="hidden text-[var(--subtle)] sm:inline">
+                    ·
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin size={12} aria-hidden="true" className="text-[var(--subtle)]" />
+                    Mohali, India
+                  </span>
+                </p>
+              </div>
             </div>
 
-            <div className="min-w-0 space-y-1">
-              <h1
-                id="cover-name"
-                className="font-display text-[1.75rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--text)] sm:text-[2.45rem]"
-              >
-                Tushal Anand
-              </h1>
-              <p className="flex flex-col gap-0.5 text-[13px] text-[var(--muted-foreground)] sm:flex-row sm:items-center sm:gap-2 sm:text-[13.5px]">
-                <span>Software Engineer</span>
-                <span aria-hidden="true" className="hidden sm:inline">
-                  ·
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <MapPin size={12} aria-hidden="true" />
-                  Mohali, India
-                </span>
-              </p>
-              <p className="inline-flex items-center gap-2 pt-0.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--subtle)]">
-                <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                <span>Available for roles</span>
-              </p>
-            </div>
+            <ThemeToggle className="mt-0.5 h-8 w-8 sm:mt-1 sm:h-9 sm:w-9" />
           </div>
 
-          <p className="max-w-[58ch] text-[15px] leading-[1.68] text-[var(--muted-foreground)] sm:text-[16.5px] sm:leading-[1.7]">
+          <p className="max-w-[54ch] text-[15.5px] leading-[1.68] tracking-[-0.008em] text-[var(--muted-foreground)] sm:text-[17.5px] sm:leading-[1.68]">
             I build fast, minimal web apps with{" "}
             <span className="font-medium text-[var(--text)]">React</span> and{" "}
             <span className="font-medium text-[var(--text)]">TypeScript</span>,
             browser agents like{" "}
-            <Link
+            <ProjectPreviewLink
               to="/project/hunter"
-              className="rounded px-0.5 -mx-0.5 font-medium text-[var(--text)] underline decoration-[#cfcfc8] underline-offset-4 transition-all duration-200 hover:bg-[var(--bg-subtle)] hover:decoration-[#141413]"
-            >
-              Hunter
-            </Link>
+              label="Hunter"
+              image="/hunter-640.webp"
+              alt="Hunter preview"
+              tilt={-1.5}
+            />
             , and Windows tools like{" "}
-            <Link
+            <ProjectPreviewLink
               to="/project/pulse"
-              className="rounded px-0.5 -mx-0.5 font-medium text-[var(--text)] underline decoration-[#cfcfc8] underline-offset-4 transition-all duration-200 hover:bg-[var(--bg-subtle)] hover:decoration-[#141413]"
-            >
-              Pulse
-            </Link>
+              label="Pulse"
+              image="/Pulse-640.webp"
+              alt="Pulse preview"
+              tilt={1.5}
+            />
             .
           </p>
 
@@ -119,8 +180,9 @@ export default function Hero() {
                 type="button"
                 onClick={copyEmail}
                 title="Copy email address"
-                className={`icon-chip w-full sm:w-auto ${copied ? "icon-chip-copied" : ""
-                  }`}
+                className={`icon-chip w-full sm:w-auto ${
+                  copied ? "icon-chip-copied" : ""
+                }`}
               >
                 {copied ? (
                   <Check size={14} aria-hidden="true" />
@@ -130,6 +192,11 @@ export default function Hero() {
                 <span>{copied ? "Copied" : "Copy email"}</span>
               </button>
             </div>
+
+            <span
+              aria-hidden="true"
+              className="mx-1 hidden h-5 w-px bg-[var(--border-strong)] sm:inline-block"
+            />
 
             <div className="grid grid-cols-3 gap-1.5 sm:contents sm:gap-2">
               <Link
