@@ -21,7 +21,7 @@ export default function NotFoundPage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="page-col flex min-h-[72svh] flex-col items-start justify-center gap-5 py-20"
+        className="page-narrow flex min-h-[72svh] flex-col items-start justify-center gap-5 py-20"
       >
         <div className="flex items-center gap-3">
           <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-1">

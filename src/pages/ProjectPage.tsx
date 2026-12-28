@@ -5,8 +5,8 @@ import { BlocksAvatar } from "@winkfold/avatars/blocks";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Code2 } from "lucide-react";
 
 import Navbar from "../components/Navbar";
+import PageHeader from "../components/PageHeader";
 import Footer from "../components/Footer";
-import ThemeToggle from "../components/ThemeToggle";
 import { PROJECTS_DATA, Project } from "../data/projects";
 import { useSEO, BASE_URL } from "../hooks/useSEO";
 import { softwareApplicationSchema, breadcrumbSchema } from "../lib/jsonld";
@@ -101,7 +101,7 @@ export const ProjectPage = () => {
           className="page-col flex min-h-[70svh] flex-col items-start justify-center gap-5 py-20"
         >
           <h1 className="font-display text-2xl font-semibold">Project not found</h1>
-          <Link to="/#projects" className="icon-chip icon-chip-primary">
+          <Link to="/work" className="icon-chip icon-chip-primary">
             <ArrowLeft size={14} aria-hidden="true" />
             <span>Back to work</span>
           </Link>
@@ -118,28 +118,19 @@ export const ProjectPage = () => {
     <>
       <ProjectStructuredData project={project} />
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="pt-12 pb-16 sm:pt-14 sm:pb-20">
-        <div className="page-col space-y-8">
+      <PageHeader backTo="/work" backLabel="All work" narrow />
+      <main id="main-content" tabIndex={-1} className="pt-6 pb-14 sm:pt-10 sm:pb-20">
+        <div className="page-narrow space-y-7 sm:space-y-8">
           <m.header
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: EASE_OUT }}
             className="space-y-4"
           >
-            <div className="flex items-center justify-between gap-3">
-              <Link
-                to="/#projects"
-                className="icon-chip min-h-[30px] px-2.5 text-xs"
-              >
-                <ArrowLeft size={12} aria-hidden="true" />
-                <span>Back to work</span>
-              </Link>
-              <ThemeToggle className="h-8 w-8" />
-            </div>
 
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex overflow-hidden rounded-[8px] ring-1 ring-black/5 dark:ring-white/20">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex shrink-0 overflow-hidden rounded-[8px] ring-1 ring-black/5 dark:ring-white/20">
                   <BlocksAvatar
                     avatar={PROJECT_AVATARS[project.id]?.id ?? "blocks/mischievous-plot"}
                     size={40}
@@ -150,24 +141,26 @@ export const ProjectPage = () => {
                     interactive
                   />
                 </span>
-                <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-                  {project.title}
-                </h1>
-                <span className="font-mono text-xs text-[var(--subtle)]">
-                  {project.timeline} · {project.status}
-                </span>
+                <div className="min-w-0">
+                  <h1 className="font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">
+                    {project.title}
+                  </h1>
+                  <p className="font-mono text-[11.5px] text-[var(--subtle)] sm:text-xs">
+                    {project.timeline} · {project.status}
+                  </p>
+                </div>
               </div>
               <p className="max-w-[60ch] text-[15px] leading-relaxed text-[var(--muted-foreground)]">
                 {project.description}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1">
+            <div className="grid grid-cols-2 gap-2 pt-1 sm:flex sm:flex-wrap sm:items-center">
               <a
                 target="_blank"
                 rel="noopener noreferrer"
                 href={project.link}
-                className="icon-chip icon-chip-primary"
+                className="icon-chip icon-chip-primary min-h-[42px] w-full sm:min-h-[36px] sm:w-auto"
               >
                 <span>Live project</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -176,7 +169,7 @@ export const ProjectPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 href={project.source}
-                className="icon-chip"
+                className="icon-chip min-h-[42px] w-full sm:min-h-[36px] sm:w-auto"
               >
                 <Code2 size={14} aria-hidden="true" />
                 <span>{project.profileLink ? "GitHub" : "Source"}</span>
@@ -306,21 +299,31 @@ export const ProjectPage = () => {
 
           <nav
             aria-label="More case studies"
-            className="flex items-center justify-between gap-4 border-t border-[var(--border)] pt-5 text-sm"
+            className="grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-5 text-sm"
           >
             <Link
               to={`/project/${prevProject.id}`}
-              className="icon-chip"
+              className="group flex min-w-0 flex-col gap-1 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-3 transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
             >
-              <ArrowLeft size={14} aria-hidden="true" />
-              <span>{prevProject.title}</span>
+              <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[var(--subtle)]">
+                <ArrowLeft size={11} aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5" />
+                <span>Previous</span>
+              </span>
+              <span className="truncate font-display text-[13.5px] font-medium text-[var(--text)]">
+                {prevProject.title}
+              </span>
             </Link>
             <Link
               to={`/project/${nextProject.id}`}
-              className="icon-chip"
+              className="group flex min-w-0 flex-col items-end gap-1 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-3 text-right transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-subtle)]"
             >
-              <span>{nextProject.title}</span>
-              <ArrowRight size={14} aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[var(--subtle)]">
+                <span>Next</span>
+                <ArrowRight size={11} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+              </span>
+              <span className="truncate font-display text-[13.5px] font-medium text-[var(--text)]">
+                {nextProject.title}
+              </span>
             </Link>
           </nav>
         </div>

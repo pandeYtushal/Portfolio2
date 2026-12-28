@@ -11,6 +11,30 @@
   </url>
 
   <url>
+    <loc>https://tushal.site/work</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tushal.site/work" />
+  </url>
+
+  <url>
+    <loc>https://tushal.site/writing</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tushal.site/writing" />
+  </url>
+
+  <url>
+    <loc>https://tushal.site/about</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tushal.site/about" />
+  </url>
+
+  <url>
     <loc>https://tushal.site/resume</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>

@@ -12,7 +12,6 @@ import {
 import { EASE_OUT, VIEWPORT } from "../lib/motion";
 import { AUTHOR_AVATAR, AUTHOR_COLORS } from "../lib/avatars";
 import { useToast } from "../hooks/useToast";
-import SpotlightCard from "./SpotlightCard";
 
 const EMAIL = "tushalanand4@gmail.com";
 
@@ -54,7 +53,7 @@ export default function Contact() {
     target: cardRef,
     offset: ["start end", "end start"],
   });
-  const rawImageY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const rawImageY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
   const imageY = useSpring(rawImageY, {
     stiffness: 150,
     damping: 26,
@@ -76,15 +75,18 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="pt-10 pb-14 sm:pt-14 sm:pb-18"
+      className="py-9 pb-14 sm:py-16 sm:pb-20"
     >
       <div className="page-col">
-        <div className="mb-5 flex items-baseline justify-between border-b border-[var(--border)] pb-3">
-          <h2 className="section-heading flex items-baseline gap-2.5">
-            <span className="section-index">06</span>
-            <span>Contact</span>
-          </h2>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--subtle)]">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+          <div className="space-y-1.5">
+            <p className="section-eyebrow">Contact</p>
+            <h2 id="contact-title" className="section-heading">
+              Let&rsquo;s build something together
+            </h2>
+          </div>
+
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1 font-mono text-[11px] text-[var(--muted-foreground)]">
             <Clock size={12} aria-hidden="true" />
             <span>IST · {istTime}</span>
           </span>
@@ -96,30 +98,30 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT}
           transition={{ duration: 0.4, ease: EASE_OUT }}
+          className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] lg:grid lg:grid-cols-12"
         >
-          <SpotlightCard className="relative overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[0_18px_48px_-24px_rgba(20,20,19,0.2),0_2px_6px_-2px_rgba(20,20,19,0.06)] transition-shadow duration-300 hover:shadow-[0_24px_56px_-24px_rgba(20,20,19,0.26),0_4px_10px_-4px_rgba(20,20,19,0.08)] dark:border-white/[0.11] dark:bg-[#111114] dark:shadow-[0_30px_70px_-28px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.06)] dark:hover:shadow-[0_34px_78px_-26px_rgba(0,0,0,1),inset_0_1px_0_rgba(255,255,255,0.1)]">
-          {/* Top scenic aqueduct window */}
-          <div className="relative h-48 overflow-hidden bg-[#1b1b18] sm:h-60">
+          {/* Aqueduct photo panel */}
+          <div className="relative h-48 overflow-hidden bg-[#1b1b18] sm:h-56 lg:col-span-5 lg:h-auto lg:min-h-[300px]">
             <m.div
               style={reduce ? undefined : { y: imageY }}
-              className="h-[118%] w-full -translate-y-[9%] will-change-transform"
+              className="h-[116%] w-full -translate-y-[8%] will-change-transform"
             >
               <img
                 src="/aqueduct-1536.jpg"
                 srcSet="/aqueduct-768.jpg 768w, /aqueduct-1536.jpg 1536w"
-                sizes="(max-width: 780px) 92vw, 732px"
+                sizes="(max-width: 1024px) 94vw, 460px"
                 loading="lazy"
                 alt=""
                 className="h-full w-full object-cover object-center"
               />
             </m.div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-black/15" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/15" />
 
-            {/* Top-right Winkfold stamp postmark */}
-            <div className="absolute top-3.5 right-3.5 flex items-center gap-2 rounded-xl border border-dashed border-[#d4d4cd] bg-white/92 p-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.14)] backdrop-blur-md transition-transform duration-200 hover:-rotate-2 hover:scale-105 dark:border-white/25 dark:bg-[#09090b]/80 dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)]">
+            {/* Winkfold stamp postmark */}
+            <div className="absolute top-4 right-4 flex items-center gap-2 rounded-xl border border-dashed border-[#d4d4cd] bg-white/92 p-1.5 backdrop-blur-md transition-transform duration-200 hover:-rotate-2 hover:scale-105 dark:border-white/25 dark:bg-[#0c0c0e]/85">
               <BlocksAvatar
                 avatar={AUTHOR_AVATAR}
-                size={42}
+                size={38}
                 shape="auto"
                 colors={AUTHOR_COLORS}
                 motion="auto"
@@ -127,111 +129,93 @@ export default function Contact() {
                 interactive
               />
               <div className="hidden pr-1.5 font-mono text-[9px] leading-tight tracking-wider text-[#52524c] dark:text-[#a1a1aa] sm:block">
-                <p className="font-semibold text-[#141413] dark:text-[#f4f4f5]">IN · 2026</p>
+                <p className="font-semibold text-[#141414] dark:text-[#f4f4f5]">
+                  IN · 2026
+                </p>
                 <p>POST</p>
               </div>
             </div>
 
-            {/* Bottom-left coordinate caption */}
-            <p className="absolute bottom-3.5 left-4 font-mono text-[10px] tracking-wider text-white/85 drop-shadow">
+            <p className="absolute bottom-3.5 left-4 font-mono text-[10px] tracking-wider text-white/90 drop-shadow">
               30.7688° N, 76.5754° E — MOHALI, INDIA
             </p>
           </div>
 
-          {/* Perforated ticket tear divider with semicircle notches */}
-          <div className="relative flex items-center bg-[var(--bg-elevated)] dark:bg-[#111114]">
-            <span
-              aria-hidden="true"
-              className="absolute -left-2.5 h-5 w-5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] dark:border-white/[0.14]"
-            />
-            <div className="w-full border-t border-dashed border-[var(--border-strong)] dark:border-white/[0.14]" />
-            <span
-              aria-hidden="true"
-              className="absolute -right-2.5 h-5 w-5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] dark:border-white/[0.14]"
-            />
-          </div>
-
-          {/* Bottom correspondence panel */}
-          <div className="p-5 sm:p-8">
-            <div className="space-y-2">
-              <p className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--subtle)]">
+          {/* Contact details and links */}
+          <div className="flex flex-col justify-between gap-5 p-5 sm:gap-6 sm:p-8 lg:col-span-7">
+            <div className="space-y-3">
+              <p className="inline-flex items-center gap-2 rounded-full bg-[#dcfce7] px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.04em] text-[#166534] dark:bg-[#14532d]/60 dark:text-[#86efac]">
                 <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
                 <span>Available for work</span>
               </p>
-              <h3
-                id="contact-title"
-                className="font-display text-[1.7rem] font-semibold leading-[1.14] tracking-[-0.035em] text-[var(--text)] sm:text-[2.05rem]"
-              >
-                Let&rsquo;s build something{" "}
-                <span className="text-[var(--muted-foreground)]">together.</span>
-              </h3>
-              <p className="max-w-[54ch] text-[14px] leading-relaxed text-[var(--muted-foreground)]">
-                Reach out for software engineering roles, frontend systems, or
-                collaborative product work.
-              </p>
-            </div>
 
-            {/* Email copy capsule */}
-            <div className="mt-6">
-              <div className="flex h-11 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-[var(--border-chip)] bg-[var(--bg-subtle)] p-1 pl-3.5 shadow-[inset_0_1px_2px_rgba(20,20,19,0.03)] dark:border-white/[0.1] dark:bg-white/[0.03] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)] sm:max-w-md">
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="min-w-0 flex-1 truncate font-mono text-[12.5px] text-[var(--text)] hover:underline underline-offset-4"
-                >
-                  {EMAIL}
-                </a>
-                <button
-                  type="button"
-                  onClick={copy}
-                  className={`icon-chip h-8.5 min-h-[34px] shrink-0 px-3 text-xs ${
-                    copied ? "icon-chip-copied" : ""
-                  }`}
-                >
-                  {copied ? (
-                    <Check size={13} aria-hidden="true" />
-                  ) : (
-                    <Copy size={13} aria-hidden="true" />
-                  )}
-                  <span>{copied ? "Copied" : "Copy"}</span>
-                </button>
+              <p className="max-w-[50ch] text-[15px] leading-[1.65] text-[var(--muted-foreground)]">
+                Reach out for software engineering roles, frontend systems, or
+                collaborative product work. I usually reply within 24 hours.
+              </p>
+
+              {/* Copyable email bar */}
+              <div className="pt-2">
+                <div className="flex h-12 w-full min-w-0 items-center justify-between gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-1 pl-4 sm:max-w-md sm:pl-5">
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="min-w-0 flex-1 truncate font-mono text-[12px] text-[var(--text)] hover:underline underline-offset-4 sm:text-[13px]"
+                  >
+                    {EMAIL}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={copy}
+                    className={`icon-chip min-h-[38px] shrink-0 px-3.5 text-xs sm:px-4 ${
+                      copied ? "icon-chip-copied" : "icon-chip-primary"
+                    }`}
+                  >
+                    {copied ? (
+                      <Check size={13} aria-hidden="true" />
+                    ) : (
+                      <Copy size={13} aria-hidden="true" />
+                    )}
+                    <span>{copied ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div className="mt-5 flex flex-col gap-3 border-t border-[var(--border)] pt-4 sm:mt-6 sm:flex-row sm:items-center sm:justify-between">
-              <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:items-center">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-5">
+              <div className="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto sm:items-center sm:gap-2">
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://github.com/pandeYtushal"
-                  className="icon-chip min-h-[36px] w-full px-2 text-xs sm:min-h-[32px] sm:w-auto sm:px-2.5"
+                  className="icon-chip min-h-[42px] w-full whitespace-nowrap px-2 text-[11.5px] sm:min-h-[36px] sm:w-auto sm:px-3 sm:text-xs"
                 >
-                  <Github size={13} aria-hidden="true" />
+                  <Github size={13} aria-hidden="true" className="shrink-0" />
                   <span>GitHub</span>
                 </a>
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://www.linkedin.com/in/tushal-anand18/"
-                  className="icon-chip min-h-[36px] w-full px-2 text-xs sm:min-h-[32px] sm:w-auto sm:px-2.5"
+                  className="icon-chip min-h-[42px] w-full whitespace-nowrap px-2 text-[11.5px] sm:min-h-[36px] sm:w-auto sm:px-3 sm:text-xs"
                 >
-                  <Linkedin size={13} aria-hidden="true" />
+                  <Linkedin size={13} aria-hidden="true" className="shrink-0" />
                   <span>LinkedIn</span>
                 </a>
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://medium.com/@tushalpandey"
-                  className="icon-chip min-h-[36px] w-full px-2 text-xs sm:min-h-[32px] sm:w-auto sm:px-2.5"
+                  className="icon-chip min-h-[42px] w-full whitespace-nowrap px-2 text-[11.5px] sm:min-h-[36px] sm:w-auto sm:px-3 sm:text-xs"
                 >
                   <span>Medium</span>
-                  <ArrowUpRight size={12} aria-hidden="true" />
+                  <ArrowUpRight size={12} aria-hidden="true" className="shrink-0" />
                 </a>
               </div>
 
-              <span className="text-center font-mono text-[11px] text-[var(--subtle)] sm:text-right">
+              <span className="w-full text-center font-mono text-[11px] text-[var(--subtle)] sm:w-auto sm:text-right">
                 Usually replies within 24h
               </span>
             </div>
@@ -240,7 +224,6 @@ export default function Contact() {
           <span role="status" className="sr-only">
             {copied ? "Email copied to clipboard" : ""}
           </span>
-          </SpotlightCard>
         </m.div>
       </div>
     </section>

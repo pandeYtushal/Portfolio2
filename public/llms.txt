@@ -3,6 +3,10 @@
 Software Engineer · Full Stack & Systems Builder
 
 Portfolio: https://tushal.site/
+Work Archive: https://tushal.site/work
+Writing & Essays: https://tushal.site/writing
+About & Background: https://tushal.site/about
+Resume: https://tushal.site/resume
 GitHub: https://github.com/pandeYtushal
 LinkedIn: https://www.linkedin.com/in/tushal-anand18/
 Email: tushalanand4@gmail.com
@@ -134,7 +138,7 @@ Source: https://github.com/pandeYtushal
 A localised complaint logging platform bridging public residents with municipal administrators.
 
 Status: Live  
-Timeline: 2026  
+Timeline: 2024  
 
 Problem: Municipal reporting apps fail in the field because users try to upload high-resolution images over weak 3G/LTE signals, leading to timed-out requests.
 

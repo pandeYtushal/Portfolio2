@@ -13,7 +13,7 @@ export default function Navbar() {
     <m.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-[#141413]/75 dark:bg-white/75"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-[#141414]/80 dark:bg-white/80"
     />
   );
 }

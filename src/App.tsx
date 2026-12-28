@@ -13,9 +13,11 @@ import { ThemeProvider } from "./lib/ThemeContext";
 import { useLenis } from "./hooks/useLenis";
 import { EASE_OUT } from "./lib/motion";
 import BackToTop from "./components/BackToTop";
-import GradientGrain from "./components/GradientGrain";
 
 const Home = lazy(() => import("./pages/Home"));
+const WorkPage = lazy(() => import("./pages/WorkPage"));
+const WritingPage = lazy(() => import("./pages/WritingPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ProjectPage = lazy(() => import("./pages/ProjectPage"));
 const ResumePage = lazy(() => import("./pages/ResumePage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
@@ -74,6 +76,9 @@ function RouteContent() {
         >
           <Routes location={location}>
             <Route path="/" element={<Home />} />
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/writing" element={<WritingPage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/resume" element={<ResumePage />} />
             <Route path="/project/:id" element={<ProjectPage />} />
             <Route path="*" element={<NotFoundPage />} />
@@ -92,7 +97,6 @@ export default function App() {
           <LenisProvider>
             <ToastProvider>
               <div className="site-shell">
-                <GradientGrain />
                 <RouteContent />
                 <BackToTop />
               </div>

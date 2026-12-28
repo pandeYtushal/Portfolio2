@@ -102,55 +102,65 @@ export default function ResumePage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="pt-10 pb-16 sm:pt-14 sm:pb-20"
+        className="pt-5 pb-14 sm:pt-14 sm:pb-20"
       >
-        <div className="page-col space-y-6">
-          {/* Top navigation & actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-            <Link to="/" className="icon-chip min-h-[34px] px-3 text-xs">
-              <ArrowLeft size={13} aria-hidden="true" />
-              <span>Back to home</span>
-            </Link>
+        <div className="page-narrow space-y-6">
+          {/* Navigation and actions */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
+            <div className="flex items-center justify-between gap-3">
+              <Link to="/" className="icon-chip min-h-[40px] px-3.5 text-xs sm:min-h-[34px] sm:px-3">
+                <ArrowLeft size={13} aria-hidden="true" />
+                <span>Home</span>
+              </Link>
 
-            <div className="flex flex-wrap items-center gap-2">
+              <span className="sm:hidden">
+                <ThemeToggle className="h-10 w-10" />
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center">
               <button
                 type="button"
                 onClick={copyLink}
-                className={`icon-chip min-h-[34px] px-3 text-xs ${
+                className={`icon-chip min-h-[40px] whitespace-nowrap px-2.5 text-[11.5px] sm:min-h-[34px] sm:px-3 sm:text-xs ${
                   copied ? "icon-chip-copied" : ""
                 }`}
               >
                 {copied ? (
-                  <Check size={13} aria-hidden="true" />
+                  <Check size={13} aria-hidden="true" className="shrink-0" />
                 ) : (
-                  <Copy size={13} aria-hidden="true" />
+                  <Copy size={13} aria-hidden="true" className="shrink-0" />
                 )}
-                <span>{copied ? "Copied link" : "Copy link"}</span>
+                <span>{copied ? "Copied" : "Copy link"}</span>
               </button>
 
               <a
                 href={DOWNLOAD_URL}
-                className="icon-chip min-h-[34px] px-3 text-xs"
+                className="icon-chip min-h-[40px] whitespace-nowrap px-2.5 text-[11.5px] sm:min-h-[34px] sm:px-3 sm:text-xs"
               >
-                <Download size={13} aria-hidden="true" />
-                <span>Download PDF</span>
+                <Download size={13} aria-hidden="true" className="shrink-0" />
+                <span className="sm:hidden">PDF</span>
+                <span className="hidden sm:inline">Download PDF</span>
               </a>
 
               <a
                 target="_blank"
                 rel="noopener noreferrer"
                 href={VIEW_URL}
-                className="icon-chip icon-chip-primary min-h-[34px] px-3 text-xs"
+                className="icon-chip icon-chip-primary min-h-[40px] whitespace-nowrap px-2.5 text-[11.5px] sm:min-h-[34px] sm:px-3 sm:text-xs"
               >
-                <span>Open in Drive</span>
-                <ArrowUpRight size={13} aria-hidden="true" />
+                <span className="sm:hidden">Drive</span>
+                <span className="hidden sm:inline">Open in Drive</span>
+                <ArrowUpRight size={13} aria-hidden="true" className="shrink-0" />
               </a>
 
-              <ThemeToggle className="h-[34px] w-[34px]" />
+              <span className="hidden sm:inline-flex">
+                <ThemeToggle className="h-[34px] w-[34px]" />
+              </span>
             </div>
           </div>
 
-          {/* Identity header card */}
+          {/* Resume header */}
           <m.header
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -180,11 +190,11 @@ export default function ResumePage() {
               </div>
             </div>
 
-            {/* Mode switcher: Embedded PDF vs Quick Summary */}
+            {/* View mode switcher */}
             <div
               role="tablist"
               aria-label="Resume view mode"
-              className="inline-flex w-fit items-center gap-1 rounded-lg border border-[var(--border-chip)] bg-[var(--bg-subtle)] p-1 print:hidden"
+              className="grid w-full grid-cols-2 items-center gap-1 rounded-lg border border-[var(--border-chip)] bg-[var(--bg-subtle)] p-1 sm:inline-flex sm:w-fit print:hidden"
             >
               {(
                 [
@@ -200,7 +210,7 @@ export default function ResumePage() {
                     type="button"
                     aria-selected={selected}
                     onClick={() => setTab(item.id)}
-                    className={`relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-300 ${
+                    className={`relative min-h-[38px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-300 sm:min-h-0 ${
                       selected
                         ? "text-[var(--text)]"
                         : "text-[var(--muted-foreground)] hover:text-[var(--text)]"
@@ -220,7 +230,7 @@ export default function ResumePage() {
             </div>
           </m.header>
 
-          {/* Content area */}
+          {/* Resume body */}
           <AnimatePresence mode="wait" initial={false}>
             {tab === "preview" ? (
               <m.div
@@ -232,17 +242,26 @@ export default function ResumePage() {
                 transition={{ duration: 0.35, ease: EASE_OUT }}
                 className="overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] shadow-[0_14px_38px_-24px_rgba(20,20,19,0.18)] dark:shadow-[0_14px_38px_-24px_rgba(0,0,0,0.75)]"
               >
-                <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs text-[var(--muted-foreground)]">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px]">
-                    <FileText size={13} aria-hidden="true" />
-                    <span>Tushal_Anand_Resume.pdf</span>
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs text-[var(--muted-foreground)]">
+                  <span className="inline-flex min-w-0 items-center gap-2 truncate font-mono text-[11px]">
+                    <FileText size={13} aria-hidden="true" className="shrink-0" />
+                    <span className="truncate">Tushal_Anand_Resume.pdf</span>
                   </span>
-                  <span className="font-mono text-[10.5px] text-[var(--subtle)]">
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={VIEW_URL}
+                    className="inline-flex shrink-0 items-center gap-1 font-mono text-[10.5px] text-[var(--text)] hover:underline sm:hidden"
+                  >
+                    <span>Open</span>
+                    <ArrowUpRight size={11} aria-hidden="true" />
+                  </a>
+                  <span className="hidden font-mono text-[10.5px] text-[var(--subtle)] sm:inline">
                     Google Drive Viewer
                   </span>
                 </div>
 
-                <div className="relative h-[78svh] min-h-[520px] w-full">
+                <div className="relative h-[64svh] min-h-[420px] w-full sm:h-[78svh] sm:min-h-[520px]">
                   {!frameLoaded && (
                     <div
                       aria-hidden="true"
@@ -268,11 +287,15 @@ export default function ResumePage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.35, ease: EASE_OUT }}
-                className="space-y-7 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-[0_14px_38px_-24px_rgba(20,20,19,0.18)] dark:shadow-[0_14px_38px_-24px_rgba(0,0,0,0.75)] sm:p-8 print:border-0 print:bg-white print:p-0 print:shadow-none"
+                className="space-y-7 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5 shadow-[0_14px_38px_-24px_rgba(20,20,19,0.18)] dark:shadow-[0_14px_38px_-24px_rgba(0,0,0,0.75)] sm:p-8 print:border-0 print:bg-white print:p-0 print:shadow-none"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
-                  <div className="font-mono text-[11.5px] text-[var(--muted-foreground)]">
-                    tushalanand4@gmail.com · github.com/pandeYtushal · tushal.site
+                  <div className="flex flex-wrap gap-x-2 gap-y-1 font-mono text-[11px] text-[var(--muted-foreground)] sm:text-[11.5px]">
+                    <span>tushalanand4@gmail.com</span>
+                    <span aria-hidden="true" className="hidden sm:inline">·</span>
+                    <span>github.com/pandeYtushal</span>
+                    <span aria-hidden="true" className="hidden sm:inline">·</span>
+                    <span>tushal.site</span>
                   </div>
                   <button
                     type="button"
@@ -292,11 +315,12 @@ export default function ResumePage() {
                   <div className="space-y-5">
                     {EXPERIENCE_SUMMARY.map((role) => (
                       <div key={role.company} className="space-y-1.5">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
                           <p className="font-display text-[15px] font-semibold text-[var(--text)]">
                             {role.company}{" "}
-                            <span className="font-sans text-[13px] font-normal text-[var(--muted-foreground)]">
-                              · {role.role}
+                            <span className="block font-sans text-[13px] font-normal text-[var(--muted-foreground)] sm:inline">
+                              <span className="hidden sm:inline">· </span>
+                              {role.role}
                             </span>
                           </p>
                           <span className="font-mono text-[11px] text-[var(--subtle)]">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { ThemeContext, type Theme, type ThemeOrigin } from "../hooks/useTheme";
+import { ThemeContext, type Theme } from "../hooks/useTheme";
 
 const STORAGE_KEY = "theme";
 
@@ -31,12 +31,12 @@ function applyTheme(theme: Theme) {
 
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (meta) {
-    meta.content = theme === "dark" ? "#09090b" : "#ffffff";
+    meta.content = theme === "dark" ? "#0c0c0e" : "#ffffff";
   }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(readInitialTheme);
+  const [theme, setTheme] = useState<Theme>(readInitialTheme);
 
   useEffect(() => {
     applyTheme(theme);
@@ -50,7 +50,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       } catch {
         /* Ignore storage access errors */
       }
-      setThemeState(event.matches ? "dark" : "light");
+      setTheme(event.matches ? "dark" : "light");
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -64,72 +64,51 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const setTheme = useCallback(
-    (next: Theme) => {
-      setThemeState(next);
+  const toggleTheme = useCallback(() => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const doc = document as ViewTransitionDoc;
+
+    if (prefersReduced || typeof doc.startViewTransition !== "function") {
+      const root = document.documentElement;
+      root.classList.add("theme-transition");
+      applyTheme(next);
+      setTheme(next);
       persistTheme(next);
-    },
-    [persistTheme]
-  );
+      window.setTimeout(() => root.classList.remove("theme-transition"), 300);
+      return;
+    }
 
-  const toggleTheme = useCallback(
-    (origin?: ThemeOrigin) => {
-      const next: Theme = theme === "dark" ? "light" : "dark";
-      const prefersReduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      const doc = document as ViewTransitionDoc;
-
-      if (prefersReduced || typeof doc.startViewTransition !== "function") {
-        const root = document.documentElement;
-        root.classList.add("theme-transition");
+    const transition = doc.startViewTransition(() => {
+      flushSync(() => {
         applyTheme(next);
-        setThemeState(next);
+        setTheme(next);
         persistTheme(next);
-        window.setTimeout(() => root.classList.remove("theme-transition"), 300);
-        return;
-      }
-
-      const x = origin?.x ?? window.innerWidth / 2;
-      const y = origin?.y ?? window.innerHeight / 2;
-      const endRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y)
-      );
-
-      const transition = doc.startViewTransition(() => {
-        flushSync(() => {
-          applyTheme(next);
-          setThemeState(next);
-          persistTheme(next);
-        });
       });
+    });
 
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 500,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              pseudoElement: "::view-transition-new(root)",
-            }
-          );
-        })
-        .catch(() => {
-          /* Ignore aborted transition */
-        });
-    },
-    [theme, persistTheme]
-  );
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: ["inset(100% 0% 0% 0%)", "inset(0% 0% 0% 0%)"],
+          },
+          {
+            duration: 560,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      })
+      .catch(() => {
+        /* Ignore aborted transition */
+      });
+  }, [theme, persistTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

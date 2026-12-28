@@ -4,12 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 import { AUTHOR_AVATAR, AUTHOR_COLORS } from "../lib/avatars";
 
 const navLinks = [
-  { label: "Selected work", to: "/#projects" },
-  { label: "Experience", to: "/#experience" },
-  { label: "Skills", to: "/#tools" },
-  { label: "About", to: "/#about" },
-  { label: "Writing", to: "/#blog" },
+  { label: "Home", to: "/" },
+  { label: "Work", to: "/work" },
+  { label: "About", to: "/about" },
   { label: "Resume", to: "/resume" },
+  { label: "Writing", to: "/writing" },
+  { label: "Contact", to: "/about#contact" },
 ];
 
 const socialLinks = [
@@ -21,12 +21,12 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="mt-4 overflow-hidden border-t border-[var(--border)] bg-[var(--bg-subtle)] pt-12 pb-8 dark:border-white/[0.07] dark:bg-[#070709]">
+    <footer className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg-subtle)] pt-10 pb-[max(2rem,env(safe-area-inset-bottom))] dark:bg-[#09090b] sm:pt-12">
       <div className="page-col">
         <div className="grid gap-8 sm:grid-cols-12">
           <div className="space-y-3 sm:col-span-5">
             <div className="flex items-center gap-2.5">
-              <div className="rounded-lg border border-[var(--border-chip)] bg-[var(--bg-elevated)] p-1 shadow-[0_1px_2px_rgba(20,20,19,0.05)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4)]">
+              <span className="inline-flex overflow-hidden rounded-lg ring-1 ring-black/5 dark:ring-white/15">
                 <BlocksAvatar
                   avatar={AUTHOR_AVATAR}
                   size={28}
@@ -36,7 +36,7 @@ export default function Footer() {
                   embedStyles={false}
                   interactive
                 />
-              </div>
+              </span>
               <div>
                 <p className="font-display text-sm font-semibold tracking-tight text-[var(--text)]">
                   Tushal Anand
@@ -54,14 +54,14 @@ export default function Footer() {
 
           <div className="space-y-2.5 sm:col-span-4">
             <p className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--subtle)]">
-              Index
+              Sections
             </p>
             <ul className="grid grid-cols-2 gap-1 text-[13px]">
               {navLinks.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="-ml-2 inline-flex rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text)] hover:shadow-[0_1px_2px_rgba(20,20,19,0.04)]"
+                    className="-ml-2 inline-flex min-h-[38px] items-center rounded-full px-2.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text)] sm:min-h-0 sm:py-1"
                   >
                     {item.label}
                   </Link>
@@ -85,7 +85,7 @@ export default function Footer() {
                         : "noopener noreferrer"
                     }
                     href={item.href}
-                    className="group -ml-2 inline-flex items-center gap-1 rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-all hover:bg-[var(--bg-elevated)] hover:text-[var(--text)] hover:shadow-[0_1px_2px_rgba(20,20,19,0.04)]"
+                    className="group -ml-2 inline-flex min-h-[38px] items-center gap-1 rounded-full px-2.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text)] sm:min-h-0 sm:py-1"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
@@ -100,12 +100,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Clean monospace signature wordmark */}
         <div
           aria-hidden="true"
           className="mt-10 select-none border-t border-[var(--border)] pt-6 pb-2"
         >
-          <p className="px-0.5 text-center font-mono text-[clamp(2.4rem,10.5vw,5.4rem)] font-medium leading-none tracking-[-0.04em] bg-gradient-to-b from-[#d4d4cd] to-[#ecece7] bg-clip-text text-transparent transition-all duration-300 hover:from-[#141413] hover:to-[#5b5b55] dark:from-white/[0.16] dark:to-white/[0.04] dark:hover:from-[#f4f4f5] dark:hover:to-[#a1a1aa]">
+          <p className="text-center font-display text-[clamp(2.2rem,13vw,5.4rem)] font-semibold leading-none tracking-[-0.04em] text-[#dcdcd7] transition-colors duration-300 hover:text-[var(--text)] dark:text-white/[0.08] dark:hover:text-[var(--text)]">
             tushal.site
           </p>
         </div>
